@@ -1,0 +1,1681 @@
+/**
+ * Nine Lead Relay Admin Styles - Premium Edition
+ *
+ * @package    Nine_Lead_Relay
+ * @subpackage Nine_Lead_Relay/admin/css
+ */
+
+/* Main Container */
+.nine-lead-relay-wrap {
+	margin: 20px 40px 0 0;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+.nine-lead-relay-wrap h1 {
+	font-size: 28px;
+	font-weight: 600;
+	margin-bottom: 24px;
+	color: #1d2327;
+}
+
+.nine-lead-relay-container {
+	background: #fff;
+	padding: 0;
+	margin: 24px 0;
+	border: 1px solid #e0e0e0;
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+	overflow: visible;
+}
+
+/* Card Styles */
+.nine-lead-relay-card {
+	background: #fff;
+	padding: 32px;
+	border: 1px solid #e0e0e0;
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+	transition: box-shadow 0.2s ease;
+}
+
+.nine-lead-relay-card:hover {
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.nine-lead-relay-card h2 {
+	margin: 0 0 24px 0;
+	font-size: 20px;
+	font-weight: 600;
+	color: #1d2327;
+	border-bottom: 2px solid #f0f0f0;
+	padding-bottom: 16px;
+}
+
+.nine-lead-relay-card h3 {
+	margin: 24px 0 16px 0;
+	font-size: 16px;
+	font-weight: 600;
+	color: #2c3338;
+}
+
+.nine-lead-relay-card p {
+	margin: 0 0 16px 0;
+	color: #50575e;
+	line-height: 1.6;
+}
+
+.nine-lead-relay-card p.description {
+	font-size: 13px;
+	color: #646970;
+}
+
+.nine-lead-relay-card hr {
+	margin: 32px 0;
+	border: 0;
+	border-top: 1px solid #e8e8e8;
+}
+
+/* Status Indicators */
+.nine-lead-relay-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 14px;
+	border-radius: 6px;
+	font-size: 13px;
+	font-weight: 600;
+	text-transform: capitalize;
+	letter-spacing: 0.3px;
+}
+
+.nine-lead-relay-status::before {
+	content: "";
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+}
+
+.nine-lead-relay-status.connected {
+	background: #ecfdf5;
+	color: #047857;
+	border: 1px solid #a7f3d0;
+}
+
+.nine-lead-relay-status.connected::before {
+	background: #10b981;
+}
+
+.nine-lead-relay-status.disconnected {
+	background: #fef2f2;
+	color: #b91c1c;
+	border: 1px solid #fecaca;
+}
+
+.nine-lead-relay-status.disconnected::before {
+	background: #ef4444;
+}
+
+.nine-lead-relay-status.success {
+	background: #ecfdf5;
+	color: #047857;
+	border: 1px solid #a7f3d0;
+}
+
+.nine-lead-relay-status.success::before {
+	background: #10b981;
+}
+
+.nine-lead-relay-status.failed {
+	background: #fef2f2;
+	color: #b91c1c;
+	border: 1px solid #fecaca;
+}
+
+.nine-lead-relay-status.failed::before {
+	background: #ef4444;
+}
+
+.nine-lead-relay-status.pending {
+	background: #fffbeb;
+	color: #b45309;
+	border: 1px solid #fde68a;
+}
+
+.nine-lead-relay-status.pending::before {
+	background: #f59e0b;
+}
+
+/* Button Styles - Scoped to HighLevel pages only */
+.nine-lead-relay-wrap .button,
+.nine-lead-relay-wrap .button-primary,
+.nine-lead-relay-wrap .button-secondary {
+	padding: 10px 20px !important;
+	border-radius: 6px !important;
+	font-weight: 500 !important;
+	font-size: 14px !important;
+	transition: all 0.2s ease !important;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+	height: auto !important;
+	line-height: 1.4 !important;
+}
+
+.nine-lead-relay-wrap .button-primary {
+	background: #2563eb !important;
+	border-color: #2563eb !important;
+	border: none;
+}
+
+.nine-lead-relay-wrap .button-primary:hover,
+.nine-lead-relay-wrap .button-primary:focus {
+	background: #1d4ed8 !important;
+	border-color: #1d4ed8 !important;
+	box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3) !important;
+	transform: translateY(-1px);
+}
+
+.nine-lead-relay-wrap .button-secondary {
+	background: #fff !important;
+	border: 1.5px solid #d1d5db !important;
+	color: #374151 !important;
+}
+
+.nine-lead-relay-wrap .button-secondary:hover,
+.nine-lead-relay-wrap .button-secondary:focus {
+	border-color: #9ca3af !important;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+	transform: translateY(-1px);
+}
+
+.nine-lead-relay-wrap .button-large {
+	padding: 14px 28px !important;
+	font-size: 15px !important;
+}
+
+/* Loading Spinner */
+.nine-lead-relay-spinner {
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	border: 2px solid #f3f3f3;
+	border-top: 2px solid #0073aa;
+	border-radius: 50%;
+	animation: nine-lead-relay-spin 1s linear infinite;
+	vertical-align: middle;
+	margin-left: 8px;
+}
+
+@keyframes nine-lead-relay-spin {
+	0% { transform: rotate(0deg); }
+	100% { transform: rotate(360deg); }
+}
+
+/* Table Styles - Scoped to HighLevel pages only */
+.nine-lead-relay-wrap .nine-lead-relay-table,
+.nine-lead-relay-wrap .wp-list-table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	margin: 20px 0;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	overflow: visible;
+}
+
+/* Keep rounded corners on first/last rows without overflow:hidden */
+.nine-lead-relay-wrap .wp-list-table thead tr:first-child th:first-child {
+	border-top-left-radius: 8px;
+}
+.nine-lead-relay-wrap .wp-list-table thead tr:first-child th:last-child {
+	border-top-right-radius: 8px;
+}
+.nine-lead-relay-wrap .wp-list-table tbody tr:last-child td:first-child {
+	border-bottom-left-radius: 8px;
+}
+.nine-lead-relay-wrap .wp-list-table tbody tr:last-child td:last-child {
+	border-bottom-right-radius: 8px;
+}
+
+.nine-lead-relay-wrap .nine-lead-relay-table th,
+.nine-lead-relay-wrap .wp-list-table th {
+	background: #f9fafb;
+	padding: 14px 16px;
+	text-align: left;
+	font-weight: 600;
+	font-size: 13px;
+	color: #374151;
+	border-bottom: 2px solid #e5e7eb;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.nine-lead-relay-wrap .nine-lead-relay-table td,
+.nine-lead-relay-wrap .wp-list-table td {
+	padding: 14px 16px;
+	border-bottom: 1px solid #f3f4f6;
+	color: #4b5563;
+	font-size: 14px;
+	vertical-align: middle;
+}
+
+.nine-lead-relay-wrap .nine-lead-relay-table tr:last-child td,
+.nine-lead-relay-wrap .wp-list-table tr:last-child td {
+	border-bottom: none;
+}
+
+.nine-lead-relay-wrap .nine-lead-relay-table tr:hover,
+.nine-lead-relay-wrap .wp-list-table tbody tr:hover {
+	background: #f9fafb;
+	transition: background 0.15s ease;
+}
+
+.nine-lead-relay-wrap .nine-lead-relay-table td strong {
+	color: #1f2937;
+	font-weight: 600;
+}
+
+.nine-lead-relay-wrap .nine-lead-relay-table td code {
+	background: #f3f4f6;
+	padding: 4px 8px;
+	border-radius: 4px;
+	font-size: 13px;
+	color: #6b7280;
+	font-family: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, "Courier New", monospace;
+}
+
+/* Form Styles - Scoped to HighLevel pages only */
+.nine-lead-relay-wrap .form-table th {
+	padding: 18px 0;
+	font-weight: 600;
+	color: #374151;
+	font-size: 14px;
+}
+
+.nine-lead-relay-wrap .form-table td {
+	padding: 18px 10px 18px 0;
+}
+
+.nine-lead-relay-wrap .form-table input[type="text"],
+.nine-lead-relay-wrap .form-table input[type="email"],
+.nine-lead-relay-wrap .form-table input[type="password"],
+.nine-lead-relay-wrap .form-table select,
+.nine-lead-relay-wrap .form-table textarea,
+.nine-lead-relay-wrap .regular-text,
+.nine-lead-relay-wrap input[type="text"].regular-text,
+.nine-lead-relay-wrap select.regular-text {
+	padding: 6px 14px;
+	border: 1.5px solid #d1d5db;
+	border-radius: 6px;
+	font-size: 14px;
+	transition: all 0.2s ease;
+	background: #fff;
+}
+
+.nine-lead-relay-wrap .form-table input[type="text"]:focus,
+.nine-lead-relay-wrap .form-table input[type="email"]:focus,
+.nine-lead-relay-wrap .form-table input[type="password"]:focus,
+.nine-lead-relay-wrap .form-table select:focus,
+.nine-lead-relay-wrap .form-table textarea:focus,
+.nine-lead-relay-wrap .regular-text:focus,
+.nine-lead-relay-wrap input[type="text"].regular-text:focus,
+.nine-lead-relay-wrap select.regular-text:focus {
+	border-color: #2563eb;
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+	outline: none;
+}
+
+.nine-lead-relay-wrap .form-table .description,
+.nine-lead-relay-wrap .description {
+	display: block;
+	margin-top: 8px;
+	color: #6b7280;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+/* Notice Styles - Scoped to HighLevel pages only */
+.nine-lead-relay-wrap .notice,
+.nine-lead-relay-wrap .nine-lead-relay-notice {
+	position: relative;
+	padding: 14px 40px 14px 20px;
+	margin: 20px 0;
+	border-left: 4px solid;
+	border-radius: 4px;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.nine-lead-relay-wrap .notice .notice-dismiss {
+	top: 20%;
+	right: 1px;
+}
+
+.nine-lead-relay-wrap .notice.notice-success,
+.nine-lead-relay-wrap .nine-lead-relay-notice.success {
+	border-color: #10b981;
+	background: #ecfdf5;
+	color: #047857;
+}
+
+.nine-lead-relay-wrap .notice.notice-error,
+.nine-lead-relay-wrap .nine-lead-relay-notice.error {
+	border-color: #ef4444;
+	background: #fef2f2;
+	color: #b91c1c;
+}
+
+.nine-lead-relay-wrap .notice.notice-warning,
+.nine-lead-relay-wrap .nine-lead-relay-notice.warning {
+	border-color: #f59e0b;
+	background: #fffbeb;
+	color: #b45309;
+}
+
+.nine-lead-relay-wrap .notice.notice-info,
+.nine-lead-relay-wrap .nine-lead-relay-notice.info {
+	border-color: #3b82f6;
+	background: #eff6ff;
+	color: #1e40af;
+}
+
+.nine-lead-relay-wrap .notice.inline {
+	margin: 16px 0;
+}
+
+/* Tabs - Scoped to HighLevel pages only */
+.nine-lead-relay-wrap .nav-tab-wrapper {
+	border-bottom: 2px solid #e5e7eb;
+	margin: 0 0 24px 0;
+	padding: 0;
+}
+
+.nine-lead-relay-wrap .nav-tab {
+	padding: 12px 20px;
+	font-size: 14px;
+	font-weight: 500;
+	color: #6b7280;
+	border: none;
+	border-bottom: 3px solid transparent;
+	background: transparent;
+	margin: 0;
+	transition: all 0.2s ease;
+}
+
+.nine-lead-relay-wrap .nav-tab:hover {
+	color: #2563eb;
+	background: #f9fafb;
+}
+
+.nine-lead-relay-wrap .nav-tab.nav-tab-active {
+	color: #2563eb;
+	border-bottom-color: #2563eb;
+	background: transparent;
+	font-weight: 600;
+}
+
+/* Empty State */
+.nine-lead-relay-empty-state {
+	text-align: center;
+	padding: 60px 20px;
+	color: #666;
+}
+
+.nine-lead-relay-empty-state .dashicons {
+	font-size: 64px;
+	width: 64px;
+	height: 64px;
+	color: #ccc;
+	margin-bottom: 20px;
+}
+
+/* Utility Classes */
+.nine-lead-relay-text-center {
+	text-align: center;
+}
+
+.nine-lead-relay-text-right {
+	text-align: right;
+}
+
+.nine-lead-relay-mt-20 {
+	margin-top: 20px;
+}
+
+.nine-lead-relay-mb-20 {
+	margin-bottom: 20px;
+}
+
+.nine-lead-relay-hidden {
+	display: none !important;
+}
+
+/* Field Mapping Specific Styles */
+.nine-lead-relay-mapping-table {
+	margin-top: 20px;
+}
+
+.nine-lead-relay-mapping-table th {
+	font-weight: 600;
+	background: #f9f9f9;
+}
+
+.nine-lead-relay-mapping-table td {
+	vertical-align: middle;
+}
+
+.nine-lead-relay-mapping-table select {
+	width: 100%;
+	max-width: 400px;
+}
+
+.nine-lead-relay-mapping-table .description {
+	color: #666;
+	font-size: 12px;
+	margin-top: 4px;
+}
+
+.nine-lead-relay-mapping-status {
+	white-space: nowrap;
+}
+
+.nine-lead-relay-mapping-status .dashicons {
+	vertical-align: middle;
+	margin-right: 4px;
+}
+
+.nine-lead-relay-wrap .button.button-danger {
+	background: #dc2626 !important;
+	border-color: #dc2626 !important;
+	color: #fff !important;
+}
+
+.nine-lead-relay-wrap .button.button-danger:hover {
+	background: #b91c1c !important;
+	border-color: #b91c1c !important;
+	color: #fff !important;
+	box-shadow: 0 2px 6px rgba(220, 38, 38, 0.3) !important;
+	transform: translateY(-1px);
+}
+
+#nine-lead-relay-apply-suggestions .dashicons,
+#nine-lead-relay-smart-map .dashicons {
+	font-size: 16px;
+	margin-right: 4px;
+	vertical-align: middle;
+}
+
+/* Forms Overview Table */
+.button-small {
+	padding: 6px 12px !important;
+	font-size: 12px !important;
+	height: auto !important;
+	line-height: 1.4 !important;
+	border-radius: 5px !important;
+}
+
+/* Icon Button */
+.nine-lead-relay-wrap .nine-lead-relay-icon-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 6px;
+	background: #f9fafb;
+	border: 1px solid #e5e7eb;
+	color: #374151;
+	text-decoration: none;
+	transition: all 0.2s ease;
+}
+
+.nine-lead-relay-wrap .nine-lead-relay-icon-button:hover {
+	background: #2563eb;
+	border-color: #2563eb;
+	color: #fff;
+	transform: translateY(-1px);
+	box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+}
+
+.nine-lead-relay-wrap .nine-lead-relay-icon-button .dashicons {
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+}
+
+/* Toggle Switch */
+.nine-lead-relay-toggle-wrapper {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	cursor: pointer;
+}
+
+.nine-lead-relay-toggle-checkbox {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.nine-lead-relay-toggle-slider {
+	position: relative;
+	display: inline-block;
+	width: 44px;
+	height: 24px;
+	background: #d1d5db;
+	border-radius: 24px;
+	transition: background-color 0.2s ease;
+}
+
+.nine-lead-relay-toggle-slider::before {
+	content: "";
+	position: absolute;
+	width: 18px;
+	height: 18px;
+	left: 3px;
+	top: 3px;
+	background: #fff;
+	border-radius: 50%;
+	transition: transform 0.2s ease;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.nine-lead-relay-toggle-checkbox:checked + .nine-lead-relay-toggle-slider {
+	background: #10b981;
+}
+
+.nine-lead-relay-toggle-checkbox:checked + .nine-lead-relay-toggle-slider::before {
+	transform: translateX(20px);
+}
+
+.nine-lead-relay-toggle-label {
+	font-size: 13px;
+	font-weight: 500;
+	color: #4b5563;
+	min-width: 50px;
+}
+
+/* Close Mapping Button — inherits .nine-lead-relay-icon-btn sizing */
+
+/* Empty State */
+.nine-lead-relay-empty-state {
+	text-align: center;
+	padding: 80px 20px;
+	color: #9ca3af;
+}
+
+.nine-lead-relay-empty-state .dashicons {
+	font-size: 80px;
+	width: 80px;
+	height: 80px;
+	color: #d1d5db;
+	margin-bottom: 20px;
+	opacity: 0.5;
+}
+
+.nine-lead-relay-empty-state h3 {
+	font-size: 18px;
+	font-weight: 600;
+	color: #6b7280;
+	margin: 0 0 8px 0;
+}
+
+.nine-lead-relay-empty-state p {
+	font-size: 14px;
+	color: #9ca3af;
+	margin: 0;
+}
+
+/* Loading Spinner */
+.nine-lead-relay-spinner {
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	border: 2px solid #e5e7eb;
+	border-top: 2px solid #2563eb;
+	border-radius: 50%;
+	animation: nine-lead-relay-spin 0.8s linear infinite;
+	vertical-align: middle;
+	margin-left: 8px;
+}
+
+@keyframes nine-lead-relay-spin {
+	0% { transform: rotate(0deg); }
+	100% { transform: rotate(360deg); }
+}
+
+/* Dashicons improvements - Scoped to HighLevel pages only */
+.nine-lead-relay-wrap .dashicons {
+	width: 20px;
+	height: 20px;
+	font-size: 20px;
+}
+
+/* Smooth transitions - Scoped to HighLevel pages only */
+.nine-lead-relay-wrap * {
+	transition-duration: 0.15s;
+	transition-timing-function: ease-in-out;
+}
+
+.nine-lead-relay-wrap button,
+.nine-lead-relay-wrap a,
+.nine-lead-relay-wrap input,
+.nine-lead-relay-wrap select,
+.nine-lead-relay-wrap textarea {
+	transition-property: background-color, border-color, color, box-shadow, transform;
+}
+
+/* Form Selector and Button Group Layout */
+.nine-lead-relay-form-selector-wrapper {
+	margin-bottom: 24px;
+}
+
+.nine-lead-relay-form-selector {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 20px;
+	background: #f9fafb;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+}
+
+.nine-lead-relay-form-selector-left {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex: 0 0 auto;
+}
+
+.nine-lead-relay-form-selector-left label {
+	margin: 0;
+	font-weight: 600;
+	font-size: 14px;
+	color: #374151;
+	white-space: nowrap;
+}
+
+.nine-lead-relay-form-selector-left select {
+	margin: 0;
+	min-width: 280px;
+}
+
+.nine-lead-relay-mapping-actions {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-left: auto;
+}
+
+/* Icon-only action buttons */
+.nine-lead-relay-icon-btn {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	width: 32px !important;
+	height: 32px !important;
+	min-width: 32px !important;
+	max-width: 32px !important;
+	min-height: 32px !important;
+	max-height: 32px !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border-radius: 6px !important;
+	line-height: 1 !important;
+	box-sizing: border-box !important;
+	transition: all 0.15s ease;
+}
+
+/* Specificity bumped to 0,3,0 with !important to outrank
+   .wp-core-ui .button .dashicons added in WordPress 7.0,
+   which set line-height: 1.9 and pushed the glyph out of center. */
+.wp-core-ui .nine-lead-relay-icon-btn .dashicons,
+.nine-lead-relay-icon-btn .dashicons {
+	margin: 0 !important;
+	font-size: 18px !important;
+	width: 18px !important;
+	height: 18px !important;
+	line-height: 1 !important;
+	vertical-align: middle !important;
+}
+
+/* Blanket fix for WordPress 7.0's .wp-core-ui .button .dashicons rule
+   (line-height: 1.9), which outranks the plugin's older per-button icon
+   styles and pins glyphs to the button's bottom edge. Specificity 0,4,0
+   beats core's 0,3,0 for every button icon on HighLevel screens, current and
+   future. Size/spacing still comes from the per-button rules. */
+.wp-core-ui .nine-lead-relay-wrap .button .dashicons {
+	/* WP 7.0 also paints button icons with the admin theme color, which is
+	   invisible on primary (blue) buttons. Inherit keeps the icon the same
+	   color as the button's own text on every variant. */
+	color: inherit !important;
+	line-height: 1 !important;
+	vertical-align: middle;
+}
+
+/* Text+icon buttons (Save, View, Clear All Logs): icon and label centered. */
+#nine-lead-relay-save-opportunity-settings,
+#nine-lead-relay-save-tags-settings,
+#nine-lead-relay-clear-logs-btn,
+.nine-lead-relay-log-details-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.wp-core-ui #nine-lead-relay-save-opportunity-settings .dashicons,
+.wp-core-ui #nine-lead-relay-save-tags-settings .dashicons,
+.wp-core-ui #nine-lead-relay-clear-logs-btn .dashicons,
+.wp-core-ui .nine-lead-relay-log-details-toggle .dashicons {
+	font-size: 16px !important;
+	width: 16px !important;
+	height: 16px !important;
+	line-height: 1 !important;
+	margin: 0;
+}
+
+.nine-lead-relay-icon-btn:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.nine-lead-relay-icon-btn.button-danger {
+	border-color: #dc2626 !important;
+	color: #dc2626 !important;
+}
+
+.nine-lead-relay-icon-btn.button-danger:hover {
+	background: #dc2626 !important;
+	border-color: #dc2626 !important;
+	color: #fff !important;
+}
+
+/* Mapping Footer */
+.nine-lead-relay-mapping-footer {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	margin-top: 24px;
+	padding: 20px;
+	background: #f9fafb;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+}
+
+.nine-lead-relay-mapping-footer .nine-lead-relay-mapping-actions {
+	margin-left: 0;
+}
+
+.nine-lead-relay-wrap .button-link-delete {
+	color: #dc2626 !important;
+	text-decoration: none !important;
+	font-size: 13px !important;
+	padding: 8px 12px !important;
+}
+
+.nine-lead-relay-wrap .button-link-delete:hover {
+	color: #b91c1c !important;
+	text-decoration: underline !important;
+}
+
+/* Delete Form Mappings Button */
+.nine-lead-relay-wrap .nine-lead-relay-delete-form-mappings-btn {
+	border-color: #dc2626 !important;
+	color: #dc2626 !important;
+}
+
+.nine-lead-relay-wrap .nine-lead-relay-delete-form-mappings-btn:hover {
+	background: #dc2626 !important;
+	border-color: #dc2626 !important;
+	color: #fff !important;
+}
+
+/* Centered toast notifications */
+.nine-lead-relay-toast {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%) scale(0.9);
+	z-index: 999999;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 16px 28px;
+	border-radius: 10px;
+	font-size: 15px;
+	font-weight: 600;
+	color: #fff;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.25s ease, transform 0.25s ease;
+	box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.nine-lead-relay-toast .dashicons {
+	font-size: 22px;
+	width: 22px;
+	height: 22px;
+}
+
+.nine-lead-relay-toast-visible {
+	opacity: 1;
+	transform: translate(-50%, -50%) scale(1);
+	pointer-events: auto;
+}
+
+.nine-lead-relay-toast-success {
+	background: #059669;
+}
+
+.nine-lead-relay-toast-error {
+	background: #dc2626;
+}
+
+.nine-lead-relay-toast-info {
+	background: #2563eb;
+}
+
+/* Tippy.js custom theme */
+.tippy-box[data-theme~='nine-lead-relay'] {
+	background: #1f2937;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 500;
+	border-radius: 6px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+	padding: 2px 4px;
+}
+
+.tippy-box[data-theme~='nine-lead-relay'] .tippy-arrow {
+	color: #1f2937;
+}
+
+/* Integration Cards */
+.nine-lead-relay-card {
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	margin-bottom: 20px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.nine-lead-relay-card-header {
+	padding: 20px;
+	border-bottom: 1px solid #e5e7eb;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.nine-lead-relay-card-header h3 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 600;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.nine-lead-relay-card-header .dashicons {
+	color: #0073aa;
+	font-size: 20px;
+}
+
+.nine-lead-relay-card-body {
+	padding: 20px;
+}
+
+/* Toggle Switch */
+.nine-lead-relay-toggle-switch {
+	position: relative;
+	display: inline-block;
+	width: 48px;
+	height: 26px;
+	flex-shrink: 0;
+}
+
+.nine-lead-relay-toggle-switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+	position: absolute;
+}
+
+.nine-lead-relay-toggle-switch .nine-lead-relay-toggle-slider {
+	position: absolute;
+	cursor: pointer;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	width: 48px;
+	height: 26px;
+	background-color: #d1d5db;
+	transition: background-color 0.3s ease;
+	border-radius: 26px;
+}
+
+.nine-lead-relay-toggle-switch .nine-lead-relay-toggle-slider:before {
+	position: absolute;
+	content: "";
+	height: 20px;
+	width: 20px;
+	left: 3px;
+	top: 3px;
+	bottom: auto;
+	background-color: #fff;
+	transition: transform 0.3s ease;
+	border-radius: 50%;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.nine-lead-relay-toggle-switch input:checked + .nine-lead-relay-toggle-slider {
+	background-color: #10b981;
+}
+
+.nine-lead-relay-toggle-switch input:checked + .nine-lead-relay-toggle-slider:before {
+	transform: translateX(22px);
+}
+
+/* Dashboard Page Specific Styles */
+.nine-lead-relay-dashboard-container {
+	max-width: 1200px;
+	margin: 20px 0;
+}
+
+/* Container-level headings (not inside cards) */
+.nine-lead-relay-container > h2 {
+	margin: 0;
+	padding: 24px 24px 0 24px;
+	font-size: 20px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+/* Opportunity Settings */
+.nine-lead-relay-opportunity-toggle-row {
+	margin: 16px 0 20px;
+}
+
+.nine-lead-relay-opportunity-field-row {
+	margin-bottom: 16px;
+}
+
+.nine-lead-relay-opportunity-field-row label {
+	display: block;
+	margin-bottom: 6px;
+	font-weight: 600;
+	font-size: 14px;
+	color: #374151;
+}
+
+.nine-lead-relay-opportunity-field-row select {
+	min-width: 300px;
+}
+
+#nine-lead-relay-pipeline-spinner {
+	vertical-align: middle;
+	margin-left: 8px;
+}
+
+/* Searchable Select */
+.nine-lead-relay-searchable-select {
+	position: relative;
+	display: inline-block;
+	min-width: 280px;
+	max-width: 400px;
+	width: 100%;
+}
+
+.nine-lead-relay-ss-trigger {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 6px 12px;
+	background: #fff;
+	border: 1.5px solid #d1d5db;
+	border-radius: 6px;
+	cursor: pointer;
+	font-size: 14px;
+	color: #374151;
+	min-height: 36px;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nine-lead-relay-ss-trigger:hover {
+	border-color: #9ca3af;
+}
+
+.nine-lead-relay-ss-open .nine-lead-relay-ss-trigger {
+	border-color: #2563eb;
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.nine-lead-relay-ss-trigger-text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	flex: 1;
+}
+
+.nine-lead-relay-ss-arrow {
+	flex-shrink: 0;
+	width: 16px !important;
+	height: 16px !important;
+	font-size: 16px !important;
+	color: #9ca3af;
+	transition: transform 0.15s ease;
+}
+
+.nine-lead-relay-ss-open .nine-lead-relay-ss-arrow {
+	transform: rotate(180deg);
+}
+
+.nine-lead-relay-ss-dropdown {
+	display: none;
+	position: absolute;
+	top: calc(100% + 4px);
+	left: 0;
+	right: 0;
+	z-index: 999999;
+	background: #fff;
+	border: 1.5px solid #d1d5db;
+	border-radius: 6px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+	overflow: hidden;
+}
+
+.nine-lead-relay-ss-open .nine-lead-relay-ss-dropdown {
+	display: block;
+}
+
+/* Ensure open searchable select escapes overflow:hidden parents */
+.nine-lead-relay-searchable-select.nine-lead-relay-ss-open {
+	z-index: 999999;
+}
+
+.nine-lead-relay-ss-search {
+	display: block;
+	width: 100%;
+	padding: 10px 12px;
+	border: none;
+	border-bottom: 1px solid #e5e7eb;
+	font-size: 14px;
+	outline: none;
+	box-sizing: border-box;
+	background: #f9fafb;
+}
+
+.nine-lead-relay-ss-search:focus {
+	background: #fff;
+}
+
+.nine-lead-relay-ss-list {
+	max-height: 250px;
+	overflow-y: auto;
+	padding: 4px 0;
+}
+
+.nine-lead-relay-ss-group-label {
+	padding: 8px 12px 4px;
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	color: #6b7280;
+}
+
+.nine-lead-relay-ss-item {
+	padding: 8px 12px;
+	cursor: pointer;
+	font-size: 13px;
+	color: #374151;
+	transition: background 0.1s ease;
+}
+
+.nine-lead-relay-ss-item:hover {
+	background: #f3f4f6;
+}
+
+.nine-lead-relay-ss-item.nine-lead-relay-ss-selected {
+	background: #eff6ff;
+	color: #2563eb;
+	font-weight: 600;
+}
+
+.nine-lead-relay-ss-item.nine-lead-relay-ss-suggested {
+	color: #b45309;
+}
+
+.nine-lead-relay-ss-item.nine-lead-relay-ss-suggested::after {
+	content: ' ★';
+}
+
+.nine-lead-relay-ss-trigger.nine-lead-relay-ss-saving {
+	border-color: #d1d5db;
+	background: #f9fafb;
+}
+
+.nine-lead-relay-ss-trigger.nine-lead-relay-ss-saving .nine-lead-relay-ss-trigger-text::after {
+	content: '  Saving...';
+	color: #9ca3af;
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.nine-lead-relay-ss-trigger.nine-lead-relay-ss-saved {
+	border-color: #10b981;
+	background: #ecfdf5;
+	transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.nine-lead-relay-ss-trigger.nine-lead-relay-ss-saved .nine-lead-relay-ss-trigger-text::after {
+	content: '  ✓ Saved';
+	color: #10b981;
+	font-weight: 600;
+	font-size: 12px;
+}
+
+/* Save All button states */
+.nine-lead-relay-wrap .button.nine-lead-relay-btn-saved {
+	background: #10b981 !important;
+	border-color: #10b981 !important;
+	color: #fff !important;
+}
+
+@keyframes nine-lead-relay-spin {
+	from { transform: rotate(0deg); }
+	to { transform: rotate(360deg); }
+}
+
+.nine-lead-relay-spin {
+	animation: nine-lead-relay-spin 1s linear infinite;
+	display: inline-block;
+}
+
+/* =============================================
+   Logs Page - Filter Bar
+   ============================================= */
+.nine-lead-relay-logs-filters-card {
+	padding: 16px 20px !important;
+}
+
+.nine-lead-relay-logs-filter-form {
+	margin: 0;
+}
+
+.nine-lead-relay-logs-filters {
+	display: flex;
+	align-items: flex-end;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.nine-lead-relay-filter-group {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.nine-lead-relay-filter-label {
+	font-size: 12px;
+	font-weight: 600;
+	color: #50575e;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+/* Searchable filter select wrapper */
+.nine-lead-relay-filter-select-wrap {
+	position: relative;
+	min-width: 180px;
+}
+
+.nine-lead-relay-filter-select-wrap .nine-lead-relay-fs-trigger {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 10px;
+	height: 36px;
+	background: #fff;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 14px;
+	color: #2c3338;
+	transition: border-color 0.15s ease;
+	min-width: 180px;
+	white-space: nowrap;
+	overflow: hidden;
+}
+
+.nine-lead-relay-filter-select-wrap .nine-lead-relay-fs-trigger:hover {
+	border-color: #2271b1;
+}
+
+.nine-lead-relay-filter-select-wrap.nine-lead-relay-fs-open .nine-lead-relay-fs-trigger {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.nine-lead-relay-filter-select-wrap .nine-lead-relay-fs-trigger-text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	flex: 1;
+}
+
+.nine-lead-relay-filter-select-wrap .nine-lead-relay-fs-arrow {
+	font-size: 14px;
+	color: #8c8f94;
+	margin-left: 4px;
+	flex-shrink: 0;
+	transition: transform 0.2s ease;
+}
+
+.nine-lead-relay-filter-select-wrap.nine-lead-relay-fs-open .nine-lead-relay-fs-arrow {
+	transform: rotate(180deg);
+}
+
+.nine-lead-relay-filter-select-wrap .nine-lead-relay-fs-dropdown {
+	display: none;
+	position: absolute;
+	top: calc(100% + 4px);
+	left: 0;
+	right: 0;
+	min-width: 100%;
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+	z-index: 100;
+	overflow: hidden;
+}
+
+.nine-lead-relay-filter-select-wrap.nine-lead-relay-fs-open .nine-lead-relay-fs-dropdown {
+	display: block;
+}
+
+.nine-lead-relay-filter-select-wrap .nine-lead-relay-fs-search {
+	width: 100%;
+	padding: 8px 10px;
+	border: none;
+	border-bottom: 1px solid #eee;
+	font-size: 13px;
+	outline: none;
+	box-sizing: border-box;
+}
+
+.nine-lead-relay-filter-select-wrap .nine-lead-relay-fs-search:focus {
+	box-shadow: none;
+}
+
+.nine-lead-relay-filter-select-wrap .nine-lead-relay-fs-list {
+	max-height: 200px;
+	overflow-y: auto;
+}
+
+.nine-lead-relay-filter-select-wrap .nine-lead-relay-fs-item {
+	padding: 8px 10px;
+	font-size: 13px;
+	cursor: pointer;
+	transition: background 0.1s ease;
+}
+
+.nine-lead-relay-filter-select-wrap .nine-lead-relay-fs-item:hover {
+	background: #f0f6fc;
+}
+
+.nine-lead-relay-filter-select-wrap .nine-lead-relay-fs-item.nine-lead-relay-fs-selected {
+	background: #2271b1;
+	color: #fff;
+	font-weight: 500;
+}
+
+.nine-lead-relay-filter-select-wrap .nine-lead-relay-fs-item.nine-lead-relay-fs-hidden {
+	display: none;
+}
+
+/* Filter action buttons */
+.nine-lead-relay-filter-actions {
+	display: flex;
+	gap: 6px;
+	align-items: flex-end;
+}
+
+.nine-lead-relay-filter-btn {
+	height: 36px !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 4px;
+	padding: 0 14px !important;
+	font-size: 13px !important;
+	line-height: 1 !important;
+}
+
+.nine-lead-relay-filter-btn .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	line-height: 16px;
+}
+
+/* =============================================
+   Tags Settings Card
+   ============================================= */
+
+.nine-lead-relay-tags-field-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 15px 0;
+}
+
+.nine-lead-relay-tags-multiselect {
+	position: relative;
+	flex: 1;
+	max-width: 400px;
+}
+
+.nine-lead-relay-tags-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-bottom: 8px;
+}
+
+.nine-lead-relay-tags-chips:empty {
+	display: none;
+}
+
+.nine-lead-relay-tag-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 2px 6px;
+	background: #f0f0f1;
+	border: 1px solid #c3c4c7;
+	border-radius: 3px;
+	font-size: 12px;
+	line-height: 1.6;
+	max-width: 100%;
+	word-break: break-word;
+}
+
+.nine-lead-relay-tag-chip-remove {
+	padding: 0;
+	background: none;
+	border: none;
+	color: #787c82;
+	font-size: 14px;
+	line-height: 1;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+
+.nine-lead-relay-tag-chip-remove:hover {
+	color: #d63638;
+}
+
+.nine-lead-relay-tags-multiselect input.regular-text {
+	width: 100%;
+}
+
+.nine-lead-relay-tags-dropdown {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	right: 0;
+	z-index: 999999;
+	max-height: 200px;
+	overflow-y: auto;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-top: none;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nine-lead-relay-tags-option {
+	padding: 6px 10px;
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.nine-lead-relay-tags-option:hover {
+	background: #f0f6fc;
+}
+
+.nine-lead-relay-tags-option-new {
+	color: #2271b1;
+	font-style: italic;
+}
+
+/* Per-mapping tag picker (Apply Tag(s) rows in the mapping table) */
+
+.nine-lead-relay-mapping-tag-picker {
+	margin-top: 8px;
+}
+
+.nine-lead-relay-mapping-tag-picker .nine-lead-relay-tags-multiselect {
+	max-width: none;
+}
+
+.nine-lead-relay-mapping-tag-picker .description {
+	margin: 4px 0 0;
+	font-size: 12px;
+}
+
+/* =============================================================
+   Private Integration — required scopes notice
+   ============================================================= */
+
+.nine-lead-relay-scopes-notice {
+	max-width: 640px;
+	margin: 12px 0 20px;
+}
+
+.nine-lead-relay-scopes-list {
+	margin: 8px 0 4px 4px;
+	list-style: disc inside;
+}
+
+.nine-lead-relay-scopes-list li {
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.nine-lead-relay-scopes-list .description {
+	font-weight: 400;
+	color: #646970;
+}
+
+/* ==========================================================================
+   Logs table + pagination
+   ========================================================================== */
+
+.nine-lead-relay-wrap .nine-lead-relay-logs-table {
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	border-collapse: separate;
+	border-spacing: 0;
+	overflow: hidden;
+}
+
+.nine-lead-relay-wrap .nine-lead-relay-logs-table thead th {
+	background: #f9fafb;
+	color: #374151;
+	font-weight: 600;
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+	border-bottom: 1px solid #e5e7eb;
+}
+
+.nine-lead-relay-wrap .nine-lead-relay-logs-table td {
+	vertical-align: middle;
+}
+
+.nine-lead-relay-wrap .nine-lead-relay-logs-table td a {
+	color: #2563eb;
+	text-decoration: none;
+}
+
+.nine-lead-relay-wrap .nine-lead-relay-logs-table td a:hover {
+	text-decoration: underline;
+}
+
+/* Table-nav bar (holds the count + pagination), top and bottom. */
+.nine-lead-relay-wrap .nine-lead-relay-logs-tablenav {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 16px;
+	height: auto;
+	margin: 0;
+	padding: 0;
+	background: none;
+	border: 0;
+}
+
+.nine-lead-relay-wrap .nine-lead-relay-logs-tablenav.top {
+	margin-bottom: 16px;
+}
+
+.nine-lead-relay-wrap .nine-lead-relay-logs-tablenav.bottom {
+	margin-top: 16px;
+}
+
+.nine-lead-relay-wrap .nine-lead-relay-logs-tablenav .tablenav-pages {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	width: 100%;
+	margin: 0;
+	float: none;
+}
+
+.nine-lead-relay-wrap .nine-lead-relay-logs-tablenav .displaying-num {
+	color: #6b7280;
+	font-size: 13px;
+	margin: 0;
+}
+
+.nine-lead-relay-wrap .nine-lead-relay-logs-tablenav .pagination-links {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+/* Pill-style page buttons. */
+.nine-lead-relay-wrap .nine-lead-relay-logs-tablenav .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 32px;
+	height: 32px;
+	padding: 0 10px;
+	border: 1px solid #d1d5db;
+	border-radius: 6px;
+	background: #fff;
+	color: #374151;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1;
+	text-decoration: none;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.nine-lead-relay-wrap .nine-lead-relay-logs-tablenav a.page-numbers:hover {
+	background: #f3f4f6;
+	border-color: #9ca3af;
+	color: #1d2327;
+}
+
+.nine-lead-relay-wrap .nine-lead-relay-logs-tablenav .page-numbers.current {
+	background: #2563eb;
+	border-color: #2563eb;
+	color: #fff;
+}
+
+.nine-lead-relay-wrap .nine-lead-relay-logs-tablenav .page-numbers.dots {
+	border-color: transparent;
+	background: none;
+	color: #9ca3af;
+	min-width: 20px;
+	padding: 0 2px;
+}
+
+@media screen and (max-width: 782px) {
+	.nine-lead-relay-wrap .nine-lead-relay-logs-tablenav .tablenav-pages {
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 8px;
+	}
+}
+
+/* Mapping row: HighLevel field type badge + informational warnings (1.8.0). */
+.nine-lead-relay-mapping-type-info:empty {
+	display: none;
+}
+
+.nine-lead-relay-mapping-type-info {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+	margin-top: 6px;
+}
+
+.nine-lead-relay-type-badge {
+	display: inline-block;
+	padding: 1px 7px;
+	background: #f0f0f1;
+	border: 1px solid #c3c4c7;
+	border-radius: 3px;
+	color: #50575e;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.6;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+}
+
+.nine-lead-relay-type-badge.nine-lead-relay-type-single-options,
+.nine-lead-relay-type-badge.nine-lead-relay-type-radio,
+.nine-lead-relay-type-badge.nine-lead-relay-type-multiple-options,
+.nine-lead-relay-type-badge.nine-lead-relay-type-checkbox {
+	background: #f0f6fc;
+	border-color: #72aee6;
+	color: #135e96;
+}
+
+.nine-lead-relay-type-badge.nine-lead-relay-type-file-upload {
+	background: #fcf9e8;
+	border-color: #dba617;
+	color: #8a6d00;
+}
+
+.nine-lead-relay-type-warning,
+.nine-lead-relay-log-field-warning {
+	display: flex;
+	align-items: flex-start;
+	gap: 4px;
+	color: #8a6d00;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.nine-lead-relay-type-warning .dashicons,
+.nine-lead-relay-log-field-warning .dashicons {
+	flex: 0 0 auto;
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	color: #dba617;
+}
+
+.nine-lead-relay-log-field-warning {
+	margin-top: 4px;
+}
