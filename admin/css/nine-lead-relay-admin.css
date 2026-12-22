@@ -1516,6 +1516,22 @@
 	vertical-align: middle;
 }
 
+/* Keep the View and Retry buttons inside the narrow Actions column */
+.nine-lead-relay-wrap .nine-lead-relay-logs-table td .button {
+	box-sizing: border-box;
+	justify-content: center;
+	margin: 2px 0;
+	max-width: 100%;
+	padding: 6px 4px !important;
+	white-space: nowrap;
+	width: 100%;
+}
+
+.nine-lead-relay-wrap .nine-lead-relay-logs-table thead th {
+	overflow-wrap: normal;
+	word-break: normal;
+}
+
 .nine-lead-relay-wrap .nine-lead-relay-logs-table td a {
 	color: #2563eb;
 	text-decoration: none;

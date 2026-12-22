@@ -4,7 +4,7 @@
 
 Send Gravity Forms entries to your HighLevel (GoHighLevel) CRM as contacts, with field mapping, tags and opportunities.
 
-[**Install from WordPress.org →**](https://wordpress.org/plugins/nine-lead-relay/)
+[**Install from WordPress.org →**](https://wordpress.org/plugins/nine-lead-relay/) · [Documentation](https://wpleadrelay.com/docs/)
 
 ## Features
 
@@ -13,6 +13,7 @@ Send Gravity Forms entries to your HighLevel (GoHighLevel) CRM as contacts, with
 - **Tags**: per form or per field, and existing contact tags are kept
 - **Opportunities**: optionally create one in the pipeline and stage you choose
 - **Submission log**: request, response and one-click retry for failed sends
+- **Spam held back**: entries Gravity Forms marks as spam are only sent if you mark them "Not Spam"
 - **Import and export**: move mappings between sites as JSON
 
 ## Installation

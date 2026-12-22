@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Nine Lead Relay for Gravity Forms and HighLevel 1.9.0\n"
+"Project-Id-Version: Nine Lead Relay for Gravity Forms and HighLevel 1.9.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nine-lead-relay\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T12:34:37+00:00\n"
+"POT-Creation-Date: 2026-12-22T21:29:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: nine-lead-relay\n"
@@ -17,6 +17,11 @@ msgstr ""
 #. Plugin Name of the plugin
 #: nine-lead-relay.php
 msgid "Nine Lead Relay for Gravity Forms and HighLevel"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: nine-lead-relay.php
+msgid "https://wpleadrelay.com/"
 msgstr ""
 
 #. Description of the plugin
@@ -936,30 +941,30 @@ msgstr ""
 msgid "%1$s: \"%2$s\" is not a number; sent as-is."
 msgstr ""
 
-#: includes/class-nine-lead-relay-form-handler.php:324
+#: includes/class-nine-lead-relay-form-handler.php:391
 msgid "Log entry not found."
 msgstr ""
 
-#: includes/class-nine-lead-relay-form-handler.php:328
+#: includes/class-nine-lead-relay-form-handler.php:395
 msgid "Only failed submissions can be retried."
 msgstr ""
 
-#: includes/class-nine-lead-relay-form-handler.php:332
+#: includes/class-nine-lead-relay-form-handler.php:399
 msgid "This log has no Gravity Forms entry to retry."
 msgstr ""
 
 #. translators: %d: Gravity Forms entry ID
-#: includes/class-nine-lead-relay-form-handler.php:343
+#: includes/class-nine-lead-relay-form-handler.php:410
 #, php-format
 msgid "Original entry #%d no longer exists; cannot retry."
 msgstr ""
 
-#: includes/class-nine-lead-relay-form-handler.php:428
+#: includes/class-nine-lead-relay-form-handler.php:495
 msgid "New Opportunity"
 msgstr ""
 
 #. translators: %s: Gravity Forms plugin name
-#: nine-lead-relay.php:105
+#: nine-lead-relay.php:106
 #, php-format
 msgid "<strong>Nine Lead Relay for Gravity Forms and HighLevel</strong> requires %s to be installed and activated."
 msgstr ""

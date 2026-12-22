@@ -26,6 +26,9 @@ class Nine_Lead_Relay_Form_Handler {
 	public function __construct() {
 		// Hook into Gravity Forms after submission.
 		add_action( 'gform_after_submission', array( $this, 'handle_submission' ), 10, 2 );
+
+		// Hook into entry status changes, to send entries marked "Not Spam".
+		add_action( 'gform_update_status', array( $this, 'handle_status_change' ), 10, 3 );
 	}
 
 	/**
@@ -36,6 +39,12 @@ class Nine_Lead_Relay_Form_Handler {
 	 * @param array $form  Form data.
 	 */
 	public function handle_submission( $entry, $form ) {
+		// Gravity Forms fires gform_after_submission for spam entries too.
+		// They are held back unless someone marks them "Not Spam".
+		if ( isset( $entry['status'] ) && 'spam' === $entry['status'] ) {
+			return;
+		}
+
 		require_once NINE_LEAD_RELAY_PATH . 'includes/class-nine-lead-relay-field-mapper.php';
 		$mapper = new Nine_Lead_Relay_Field_Mapper();
 
@@ -57,6 +66,64 @@ class Nine_Lead_Relay_Form_Handler {
 			$result['response_data'],
 			$result['error_message']
 		);
+	}
+
+	/**
+	 * Send an entry that was held back as spam once it is marked "Not Spam".
+	 *
+	 * Entries that already have a log row were handled before (sent, or failed
+	 * and waiting for a retry), so they are skipped to avoid a second contact
+	 * update or a duplicate opportunity.
+	 *
+	 * @since 1.9.1
+	 * @param int    $entry_id    Entry ID.
+	 * @param string $status      New entry status.
+	 * @param string $prev_status Previous entry status.
+	 */
+	public function handle_status_change( $entry_id, $status, $prev_status ) {
+		if ( 'spam' !== $prev_status || 'active' !== $status || ! class_exists( 'GFAPI' ) ) {
+			return;
+		}
+
+		if ( $this->has_log( $entry_id ) ) {
+			return;
+		}
+
+		$entry = GFAPI::get_entry( $entry_id );
+
+		if ( is_wp_error( $entry ) || empty( $entry['form_id'] ) ) {
+			return;
+		}
+
+		$form = GFAPI::get_form( $entry['form_id'] );
+
+		if ( empty( $form ) ) {
+			return;
+		}
+
+		$this->handle_submission( $entry, $form );
+	}
+
+	/**
+	 * Whether an entry already has a row in the submission log.
+	 *
+	 * @since 1.9.1
+	 * @param int $entry_id Entry ID.
+	 * @return bool
+	 */
+	private function has_log( $entry_id ) {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$log_id = $wpdb->get_var(
+			$wpdb->prepare(
+				'SELECT id FROM %i WHERE entry_id = %d LIMIT 1',
+				NINE_LEAD_RELAY_TABLE_LOGS,
+				absint( $entry_id )
+			)
+		);
+
+		return null !== $log_id;
 	}
 
 	/**

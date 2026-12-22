@@ -1,18 +1,22 @@
 === Nine Lead Relay for Gravity Forms and HighLevel ===
 Contributors: abdullahsajjad
-Tags: gravity forms, highlevel, gohighlevel, crm, leads
+Tags: gravity forms, highlevel, gohighlevel, ghl, crm
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.9.0
+Stable tag: 1.9.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Send Gravity Forms entries to your HighLevel CRM as contacts, with field mapping, tags and opportunities.
+Send Gravity Forms entries to HighLevel (GoHighLevel, GHL) as contacts, with custom fields, tags and opportunities.
 
 == Description ==
 
-Nine Lead Relay sends every Gravity Forms submission to your HighLevel (GoHighLevel) CRM location. You choose which form fields go to which HighLevel contact fields, and the plugin creates or updates the contact when the form is submitted.
+Nine Lead Relay sends your Gravity Forms entries to HighLevel (also called GoHighLevel or GHL). You choose which form fields go to which HighLevel contact fields, and the plugin creates or updates the contact when the form is submitted. It connects straight to HighLevel, so you don't need Zapier or a webhook.
+
+Custom fields, tags and opportunities are all included. There is no paid version.
+
+[Setup guide and documentation](https://wpleadrelay.com/docs/)
 
 Nine Lead Relay is an independent plugin. It is not made, endorsed or supported by HighLevel or Rocketgenius (Gravity Forms).
 
@@ -25,6 +29,7 @@ Nine Lead Relay is an independent plugin. It is not made, endorsed or supported 
 * Optionally create an opportunity in a pipeline and stage of your choice.
 * Import and export mappings as JSON.
 * Submission log with request, response and one-click retry.
+* Entries Gravity Forms marks as spam are held back, and sent if you mark them "Not Spam".
 
 **Requirements**
 
@@ -45,6 +50,26 @@ Nine Lead Relay is an independent plugin. It is not made, endorsed or supported 
 = Do I need a paid add-on? =
 
 No. All features are included.
+
+= Can I map GoHighLevel custom fields? =
+
+Yes. Custom fields from your HighLevel location appear in the field list next to the standard ones, and values are formatted for the field type.
+
+= What happens if the contact already exists in HighLevel? =
+
+The plugin looks for a contact with the same email, then the same phone number. If it finds one, it updates that contact and keeps its existing tags. If not, it creates a new one.
+
+= Are spam entries sent to HighLevel? =
+
+No. Entries that Gravity Forms marks as spam stay in WordPress. If one is a real lead, open it in Gravity Forms and mark it "Not Spam", and it is sent then.
+
+= What happens if HighLevel rejects an entry? =
+
+The entry is still saved in Gravity Forms, and the submission log shows the error HighLevel returned. Fix the cause and click Retry.
+
+= Can one site send to several HighLevel locations? =
+
+Not at the moment. Each WordPress site connects to one HighLevel location.
 
 = Does the token expire? =
 
@@ -74,7 +99,19 @@ The admin screens use these MIT-licensed libraries, bundled in minified form:
 * Tippy.js 6.3.7: https://github.com/atomiks/tippyjs
 * Popper 2.11.8: https://github.com/floating-ui/floating-ui/tree/v2.x
 
+== Screenshots ==
+
+1. Map each Gravity Forms field to a standard or custom HighLevel field.
+2. Create an opportunity in your pipeline and apply tags for each form.
+3. The submission log, with one-click retry for anything that failed.
+4. Connect with a HighLevel Private Integration Token.
+
 == Changelog ==
+
+= 1.9.1 =
+* Fixed: entries Gravity Forms marks as spam are no longer sent to HighLevel. Marking an entry "Not Spam" sends it.
+* Fixed: the View and Retry buttons in the log are no longer cut off on smaller screens.
+* Improved: clearer readme, with screenshots and a link to the documentation.
 
 = 1.9.0 =
 * First release on WordPress.org.

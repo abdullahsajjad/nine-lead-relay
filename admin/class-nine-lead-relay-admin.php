@@ -834,8 +834,8 @@ class Nine_Lead_Relay_Admin {
 									<th style="width: 6%;"><?php esc_html_e( 'Entry ID', 'nine-lead-relay' ); ?></th>
 									<th style="width: 13%;"><?php esc_html_e( 'HighLevel Contact ID', 'nine-lead-relay' ); ?></th>
 									<th style="width: 9%;"><?php esc_html_e( 'Status', 'nine-lead-relay' ); ?></th>
-									<th style="width: 24%;"><?php esc_html_e( 'Error Message', 'nine-lead-relay' ); ?></th>
-									<th style="width: 10%;"><?php esc_html_e( 'Actions', 'nine-lead-relay' ); ?></th>
+									<th style="width: 22%;"><?php esc_html_e( 'Error Message', 'nine-lead-relay' ); ?></th>
+									<th style="width: 12%;"><?php esc_html_e( 'Actions', 'nine-lead-relay' ); ?></th>
 								</tr>
 							</thead>
 							<tbody>

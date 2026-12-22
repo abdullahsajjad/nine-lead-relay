@@ -1,8 +1,9 @@
 <?php
 /**
  * Plugin Name: Nine Lead Relay for Gravity Forms and HighLevel
+ * Plugin URI: https://wpleadrelay.com/
  * Description: Send Gravity Forms entries to your HighLevel CRM as contacts, with field mapping, tags and opportunities.
- * Version: 1.9.0
+ * Version: 1.9.1
  * Author: Abdullah Sajjad
  * Author URI: https://www.abdullahsajjad.dev/
  * License: GPL v2 or later
@@ -21,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Currently plugin version.
  */
-define( 'NINE_LEAD_RELAY_VERSION', '1.9.0' );
+define( 'NINE_LEAD_RELAY_VERSION', '1.9.1' );
 
 /**
  * Database schema version. Bump when tables change to trigger maybe_upgrade().
