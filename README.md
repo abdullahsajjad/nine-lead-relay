@@ -12,6 +12,7 @@ Send Gravity Forms entries to your HighLevel (GoHighLevel) CRM as contacts, with
 - **Formatted values**: multi-select, dropdown, date, number, currency and large text fields
 - **Tags**: per form or per field, and existing contact tags are kept
 - **Opportunities**: optionally create one in the pipeline and stage you choose
+- **Automatic retries**: up to 3 when HighLevel is down or busy, then an email if the lead still wasn't sent
 - **Submission log**: request, response and one-click retry for failed sends
 - **Spam held back**: entries Gravity Forms marks as spam are only sent if you mark them "Not Spam"
 - **Import and export**: move mappings between sites as JSON

@@ -3,7 +3,7 @@
  * Plugin Name: Nine Lead Relay for Gravity Forms and HighLevel
  * Plugin URI: https://wpleadrelay.com/
  * Description: Send Gravity Forms entries to your HighLevel CRM as contacts, with field mapping, tags and opportunities.
- * Version: 1.9.1
+ * Version: 1.10.0
  * Author: Abdullah Sajjad
  * Author URI: https://www.abdullahsajjad.dev/
  * License: GPL v2 or later
@@ -22,12 +22,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Currently plugin version.
  */
-define( 'NINE_LEAD_RELAY_VERSION', '1.9.1' );
+define( 'NINE_LEAD_RELAY_VERSION', '1.10.0' );
 
 /**
  * Database schema version. Bump when tables change to trigger maybe_upgrade().
  */
-define( 'NINE_LEAD_RELAY_DB_VERSION', '1.6.0' );
+define( 'NINE_LEAD_RELAY_DB_VERSION', '1.10.0' );
 
 /**
  * Plugin directory path.
@@ -52,6 +52,8 @@ define( 'NINE_LEAD_RELAY_TABLE_CONNECTIONS', $wpdb->prefix . 'nine_lead_relay_co
 define( 'NINE_LEAD_RELAY_TABLE_MAPPINGS', $wpdb->prefix . 'nine_lead_relay_field_mappings' );
 define( 'NINE_LEAD_RELAY_TABLE_LOGS', $wpdb->prefix . 'nine_lead_relay_logs' );
 define( 'NINE_LEAD_RELAY_TABLE_FORM_SETTINGS', $wpdb->prefix . 'nine_lead_relay_form_settings' );
+
+require_once NINE_LEAD_RELAY_PATH . 'includes/class-nine-lead-relay-retry.php';
 
 /**
  * The code that runs during plugin activation.
@@ -131,6 +133,9 @@ function nine_lead_relay_run() {
 	// Load and initialize form handler.
 	require_once NINE_LEAD_RELAY_PATH . 'includes/class-nine-lead-relay-form-handler.php';
 	$form_handler = new Nine_Lead_Relay_Form_Handler();
+
+	// Automatic retries and failure emails.
+	Nine_Lead_Relay_Retry::register();
 }
 
 add_action( 'plugins_loaded', 'nine_lead_relay_run' );
@@ -156,5 +161,9 @@ function nine_lead_relay_log_cleanup() {
 			gmdate( 'Y-m-d H:i:s', strtotime( "-{$days} days" ) )
 		)
 	);
+
+	// Safety net in case a retry or email event was lost.
+	nine_lead_relay_maybe_upgrade();
+	Nine_Lead_Relay_Retry::resume();
 }
 add_action( 'nine_lead_relay_log_cleanup', 'nine_lead_relay_log_cleanup' );

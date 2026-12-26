@@ -68,20 +68,18 @@ class Nine_Lead_Relay_Auth {
 			return $value;
 		}
 
-		$decoded = base64_decode( $value, true );
+		$decoded   = base64_decode( $value, true );
+		$iv_length = openssl_cipher_iv_length( self::ENCRYPT_METHOD );
 
-		// If base64 decode fails, assume plaintext (legacy/migration).
-		if ( false === $decoded || strpos( $decoded, '::' ) === false ) {
+		// Cut by length: the random IV can itself contain or end in a colon, so
+		// searching for the "::" separator would sometimes cut in the wrong place.
+		// Anything without the separator there is plaintext (legacy/migration).
+		if ( false === $decoded || '::' !== substr( $decoded, $iv_length, 2 ) ) {
 			return $value;
 		}
 
-		$parts = explode( '::', $decoded, 2 );
-		if ( count( $parts ) !== 2 ) {
-			return $value;
-		}
-
-		$iv        = $parts[0];
-		$encrypted = $parts[1];
+		$iv        = substr( $decoded, 0, $iv_length );
+		$encrypted = substr( $decoded, $iv_length + 2 );
 		$key       = self::get_encryption_key();
 
 		$decrypted = openssl_decrypt( $encrypted, self::ENCRYPT_METHOD, $key, 0, $iv );

@@ -28,12 +28,9 @@ class Nine_Lead_Relay_Deactivator {
 	 */
 	public static function deactivate() {
 		// Clear any scheduled cron events.
-		$cron_events = array( 'nine_lead_relay_log_cleanup' );
+		$cron_events = array( 'nine_lead_relay_log_cleanup', 'nine_lead_relay_process_retries', 'nine_lead_relay_send_alerts' );
 		foreach ( $cron_events as $event ) {
-			$timestamp = wp_next_scheduled( $event );
-			if ( $timestamp ) {
-				wp_unschedule_event( $timestamp, $event );
-			}
+			wp_clear_scheduled_hook( $event );
 		}
 
 		// Clear transient caches.

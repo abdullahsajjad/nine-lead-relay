@@ -345,6 +345,9 @@
 
 			// Retry a failed submission (logs page).
 			$(document).on('click', '.nine-lead-relay-log-retry', this.retrySubmission);
+
+			// Failure email settings (Settings > General).
+			$('#nine-lead-relay-alert-settings-form').on('submit', this.saveAlertSettings);
 		},
 
 		/**
@@ -372,6 +375,32 @@
 					NineLeadRelayAdmin.showNotice(error.message, 'error');
 					// The log row was updated with the new error; refresh to show it.
 					setTimeout(function() { window.location.reload(); }, 2500);
+				}
+			);
+		},
+
+		/**
+		 * Save who gets the failure email, and whether it is sent.
+		 */
+		saveAlertSettings: function(e) {
+			e.preventDefault();
+			var button = $(this).find('button[type="submit"]');
+
+			button.prop('disabled', true);
+
+			NineLeadRelayAdmin.ajax(
+				'nine_lead_relay_save_alert_settings',
+				{
+					enabled: $('#nine-lead-relay-alerts-enabled').is(':checked') ? '1' : '0',
+					email: $('#nine-lead-relay-alerts-email').val()
+				},
+				function(response) {
+					button.prop('disabled', false);
+					NineLeadRelayAdmin.showNotice(response.message, 'success');
+				},
+				function(error) {
+					button.prop('disabled', false);
+					NineLeadRelayAdmin.showNotice(error.message, 'error');
 				}
 			);
 		},

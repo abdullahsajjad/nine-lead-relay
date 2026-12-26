@@ -671,6 +671,7 @@
 
 .nine-lead-relay-form-selector {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
 	gap: 16px;
@@ -684,7 +685,8 @@
 	display: flex;
 	align-items: center;
 	gap: 12px;
-	flex: 0 0 auto;
+	flex: 0 1 auto;
+	min-width: 0;
 }
 
 .nine-lead-relay-form-selector-left label {
@@ -1623,7 +1625,57 @@
 	padding: 0 2px;
 }
 
+/* Let the field picker shrink with its column instead of covering the next one */
+.nine-lead-relay-wrap .nine-lead-relay-mapping-table .nine-lead-relay-searchable-select {
+	min-width: 0;
+}
+
 @media screen and (max-width: 782px) {
+	/* WordPress stacks table cells here, so the column titles no longer line up */
+	.nine-lead-relay-wrap .nine-lead-relay-table thead,
+	.nine-lead-relay-wrap .nine-lead-relay-mapping-table thead,
+	.nine-lead-relay-wrap .nine-lead-relay-logs-table thead {
+		clip-path: inset(50%);
+		height: 1px;
+		overflow: hidden;
+		position: absolute;
+		width: 1px;
+	}
+
+	.nine-lead-relay-wrap .nine-lead-relay-mapping-table tbody td {
+		box-sizing: border-box;
+		width: 100% !important;
+	}
+
+	/* The logs table names each stacked cell instead, above its value */
+	.nine-lead-relay-wrap .wp-list-table.nine-lead-relay-logs-table tr:not(.inline-edit-row) td[data-colname]:not(.check-column)::before {
+		color: #50575e;
+		content: attr(data-colname);
+		display: block;
+		font-size: 12px;
+		font-weight: 600;
+		margin-bottom: 2px;
+		position: static;
+		width: auto;
+	}
+
+	.nine-lead-relay-form-selector-left {
+		flex: 1 1 100%;
+		flex-wrap: wrap;
+	}
+
+	.nine-lead-relay-form-selector-left select {
+		flex: 1 1 200px;
+		max-width: 100%;
+		min-width: 0;
+	}
+
+	.nine-lead-relay-opportunity-field-row select,
+	.nine-lead-relay-opportunity-field-row .nine-lead-relay-searchable-select {
+		max-width: 100%;
+		min-width: 0;
+	}
+
 	.nine-lead-relay-wrap .nine-lead-relay-logs-tablenav .tablenav-pages {
 		flex-direction: column;
 		align-items: flex-end;

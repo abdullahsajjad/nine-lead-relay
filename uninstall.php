@@ -31,6 +31,7 @@ foreach ( $nine_lead_relay_tables as $nine_lead_relay_table ) {
 $nine_lead_relay_options = array(
 	'nine_lead_relay_settings',
 	'nine_lead_relay_db_version',
+	'nine_lead_relay_last_alert',
 );
 
 foreach ( $nine_lead_relay_options as $nine_lead_relay_option ) {
@@ -56,6 +57,9 @@ $nine_lead_relay_log_cleanup_timestamp = wp_next_scheduled( 'nine_lead_relay_log
 if ( $nine_lead_relay_log_cleanup_timestamp ) {
 	wp_unschedule_event( $nine_lead_relay_log_cleanup_timestamp, 'nine_lead_relay_log_cleanup' );
 }
+
+wp_clear_scheduled_hook( 'nine_lead_relay_process_retries' );
+wp_clear_scheduled_hook( 'nine_lead_relay_send_alerts' );
 
 // Flush rewrite rules.
 flush_rewrite_rules();

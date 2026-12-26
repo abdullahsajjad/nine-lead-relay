@@ -26,10 +26,15 @@ class Nine_Lead_Relay_Activator {
 	 * @since 1.0.0
 	 */
 	public static function activate() {
+		self::follow_admin_email();
 		self::create_tables();
 		self::set_default_options();
 		self::schedule_cron_events();
-		update_option( 'nine_lead_relay_db_version', NINE_LEAD_RELAY_DB_VERSION );
+		self::save_db_version();
+
+		// Pick up retries and emails that were waiting when the plugin was
+		// deactivated.
+		Nine_Lead_Relay_Retry::resume();
 	}
 
 	/**
@@ -38,12 +43,75 @@ class Nine_Lead_Relay_Activator {
 	 * @since 1.5.0
 	 */
 	public static function maybe_upgrade() {
-		if ( get_option( 'nine_lead_relay_db_version' ) === NINE_LEAD_RELAY_DB_VERSION ) {
+		self::schedule_cron_events();
+
+		if ( Nine_Lead_Relay_Retry::is_ready() || get_transient( 'nine_lead_relay_upgrade_failed' ) ) {
 			return;
 		}
 
+		self::follow_admin_email();
 		self::create_tables();
+		self::save_db_version();
+	}
+
+	/**
+	 * Check the tables again after a query failed, although the saved version
+	 * says they are current. A table restored from an older backup, for example,
+	 * lacks the new columns.
+	 *
+	 * @since 1.10.0
+	 */
+	public static function repair_tables() {
+		self::follow_admin_email();
+		self::create_tables();
+		self::save_db_version();
+	}
+
+	/**
+	 * Save the database version, but only if the log table really has the new
+	 * columns. If not, the upgrade is tried again after an hour.
+	 *
+	 * @since 1.10.0
+	 */
+	private static function save_db_version() {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$columns = $wpdb->get_col( $wpdb->prepare( 'SHOW COLUMNS FROM %i', NINE_LEAD_RELAY_TABLE_LOGS ) );
+
+		if ( array_diff( array( 'retry_count', 'next_retry_at', 'locked_until', 'alert_state' ), (array) $columns ) ) {
+			delete_option( 'nine_lead_relay_db_version' );
+			set_transient( 'nine_lead_relay_upgrade_failed', 1, HOUR_IN_SECONDS );
+			return;
+		}
+
 		update_option( 'nine_lead_relay_db_version', NINE_LEAD_RELAY_DB_VERSION );
+	}
+
+	/**
+	 * Remove the failure email address that versions before 1.10.0 saved.
+	 *
+	 * They stored the admin email of that day when the plugin was activated, and
+	 * had no setting to change it. Without it, emails go to the current admin
+	 * email. The settings keep the version they were cleaned for, so an address
+	 * chosen later is never removed.
+	 *
+	 * @since 1.10.0
+	 */
+	private static function follow_admin_email() {
+		$settings = get_option( 'nine_lead_relay_settings' );
+
+		if ( ! is_array( $settings ) || ( isset( $settings['version'] ) && version_compare( (string) $settings['version'], '1.10.0', '>=' ) ) ) {
+			return;
+		}
+
+		// Already on 1.10.0, so this address was chosen on the Settings screen.
+		if ( version_compare( (string) get_option( 'nine_lead_relay_db_version' ), '1.10.0', '<' ) ) {
+			unset( $settings['notification_email'] );
+		}
+
+		$settings['version'] = NINE_LEAD_RELAY_VERSION;
+		update_option( 'nine_lead_relay_settings', $settings );
 	}
 
 	/**
@@ -117,11 +185,17 @@ class Nine_Lead_Relay_Activator {
   request_data longtext,
   response_data longtext,
   error_message text,
+  retry_count tinyint(3) unsigned NOT NULL DEFAULT 0,
+  next_retry_at datetime DEFAULT NULL,
+  locked_until datetime DEFAULT NULL,
+  alert_state tinyint(1) unsigned NOT NULL DEFAULT 0,
   created_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY  (id),
   KEY form_id (form_id),
   KEY entry_id (entry_id),
   KEY status (status),
+  KEY next_retry_at (next_retry_at),
+  KEY alert_state (alert_state),
   KEY created_at (created_at)
 ) $charset_collate;";
 
@@ -150,7 +224,6 @@ class Nine_Lead_Relay_Activator {
 	private static function set_default_options() {
 		$default_options = array(
 			'email_notifications_enabled' => '1',
-			'notification_email'          => get_option( 'admin_email' ),
 			'version'                     => NINE_LEAD_RELAY_VERSION,
 		);
 

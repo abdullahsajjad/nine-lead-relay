@@ -47,6 +47,7 @@ class Nine_Lead_Relay_Admin {
 		// Logs AJAX handlers.
 		add_action( 'wp_ajax_nine_lead_relay_clear_logs', array( $this, 'ajax_clear_logs' ) );
 		add_action( 'wp_ajax_nine_lead_relay_retry_submission', array( $this, 'ajax_retry_submission' ) );
+		add_action( 'wp_ajax_nine_lead_relay_save_alert_settings', array( $this, 'ajax_save_alert_settings' ) );
 	}
 
 	/**
@@ -190,7 +191,7 @@ class Nine_Lead_Relay_Admin {
 				'i18n'       => array(
 					'logsHide'         => __( 'Hide', 'nine-lead-relay' ),
 					'logsView'         => __( 'View', 'nine-lead-relay' ),
-					'clearLogsConfirm' => __( 'Are you sure you want to delete all submission logs? This cannot be undone.', 'nine-lead-relay' ),
+					'clearLogsConfirm' => __( 'Are you sure you want to delete all submission logs? Leads that are waiting for an automatic retry will not be sent. This cannot be undone.', 'nine-lead-relay' ),
 					'clearingLogs'     => __( 'Clearing...', 'nine-lead-relay' ),
 					'logsCleared'      => __( 'Logs cleared.', 'nine-lead-relay' ),
 					'clearLogsFailed'  => __( 'Failed to clear logs.', 'nine-lead-relay' ),
@@ -842,6 +843,7 @@ class Nine_Lead_Relay_Admin {
 								<?php foreach ( $logs as $log ) : ?>
 									<?php
 									$no_form   = ( 0 === (int) $log->form_id );
+									$sending   = 'failed' === $log->status && ! empty( $log->locked_until ) && $log->locked_until > gmdate( 'Y-m-d H:i:s' );
 									$form_name = __( 'Unknown Form', 'nine-lead-relay' );
 									if ( ! $no_form && class_exists( 'GFForms' ) ) {
 										$form = GFAPI::get_form( $log->form_id );
@@ -851,9 +853,9 @@ class Nine_Lead_Relay_Admin {
 									}
 									?>
 									<tr>
-										<td><?php echo esc_html( date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), strtotime( $log->created_at ) ) ); ?></td>
-										<td><?php echo esc_html( $form_name ); ?></td>
-										<td>
+										<td data-colname="<?php esc_attr_e( 'Date', 'nine-lead-relay' ); ?>"><?php echo esc_html( date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), strtotime( $log->created_at ) ) ); ?></td>
+										<td data-colname="<?php esc_attr_e( 'Source', 'nine-lead-relay' ); ?>"><?php echo esc_html( $form_name ); ?></td>
+										<td data-colname="<?php esc_attr_e( 'Email', 'nine-lead-relay' ); ?>">
 											<?php
 											// Pull the submitter email from the stored request payload.
 											$log_email = '';
@@ -870,7 +872,7 @@ class Nine_Lead_Relay_Admin {
 												<span style="color: #999;">—</span>
 											<?php endif; ?>
 										</td>
-										<td>
+										<td data-colname="<?php esc_attr_e( 'Entry ID', 'nine-lead-relay' ); ?>">
 											<?php if ( $no_form ) : ?>
 												<span style="color: #999;">—</span>
 											<?php elseif ( class_exists( 'GFForms' ) ) : ?>
@@ -881,20 +883,20 @@ class Nine_Lead_Relay_Admin {
 												#<?php echo absint( $log->entry_id ); ?>
 											<?php endif; ?>
 										</td>
-										<td>
+										<td data-colname="<?php esc_attr_e( 'HighLevel Contact ID', 'nine-lead-relay' ); ?>">
 											<?php if ( ! empty( $log->ghl_contact_id ) ) : ?>
 												<code><?php echo esc_html( $log->ghl_contact_id ); ?></code>
 											<?php else : ?>
 												<span style="color: #999;">—</span>
 											<?php endif; ?>
 										</td>
-										<td>
+										<td data-colname="<?php esc_attr_e( 'Status', 'nine-lead-relay' ); ?>">
 											<?php if ( 'success' === $log->status ) : ?>
 												<span style="color: #46b450; font-weight: 600;">
 													<span class="dashicons dashicons-yes-alt" style="vertical-align: middle;"></span>
 													<?php esc_html_e( 'Success', 'nine-lead-relay' ); ?>
 												</span>
-											<?php elseif ( 'pending' === $log->status ) : ?>
+											<?php elseif ( 'pending' === $log->status || $sending ) : ?>
 												<span style="color: #dba617; font-weight: 600;">
 													<span class="dashicons dashicons-clock" style="vertical-align: middle;"></span>
 													<?php esc_html_e( 'Pending', 'nine-lead-relay' ); ?>
@@ -906,7 +908,7 @@ class Nine_Lead_Relay_Admin {
 												</span>
 											<?php endif; ?>
 										</td>
-										<td>
+										<td data-colname="<?php esc_attr_e( 'Error Message', 'nine-lead-relay' ); ?>">
 											<?php
 											// Field formatting warnings (unmatched options, skipped file fields…).
 											$log_warnings = array();
@@ -917,8 +919,24 @@ class Nine_Lead_Relay_Admin {
 												}
 											}
 											?>
-											<?php if ( ! empty( $log->error_message ) ) : ?>
+											<?php if ( $sending ) : ?>
+												<span class="description"><?php esc_html_e( 'Being sent now.', 'nine-lead-relay' ); ?></span>
+											<?php elseif ( ! empty( $log->error_message ) ) : ?>
 												<span style="color: #dc3232;"><?php echo esc_html( $log->error_message ); ?></span>
+												<?php if ( 'failed' === $log->status && ! empty( $log->next_retry_at ) && (int) $log->retry_count < Nine_Lead_Relay_Retry::MAX_RETRIES ) : ?>
+													<br /><span class="description">
+														<?php
+														$next_retry = max( time(), (int) strtotime( $log->next_retry_at . ' UTC' ) );
+														printf(
+															/* translators: 1: number of this retry, 2: most retries, 3: time of day. */
+															esc_html__( 'Automatic retry %1$d of %2$d: %3$s', 'nine-lead-relay' ),
+															absint( $log->retry_count ) + 1,
+															absint( Nine_Lead_Relay_Retry::MAX_RETRIES ),
+															esc_html( wp_date( get_option( 'time_format' ), $next_retry ) )
+														);
+														?>
+													</span>
+												<?php endif; ?>
 											<?php elseif ( empty( $log_warnings ) ) : ?>
 												<span style="color: #999;">—</span>
 											<?php endif; ?>
@@ -926,7 +944,7 @@ class Nine_Lead_Relay_Admin {
 												<span class="nine-lead-relay-log-field-warning"><span class="dashicons dashicons-warning"></span><?php echo esc_html( $log_warning ); ?></span>
 											<?php endforeach; ?>
 										</td>
-										<td>
+										<td data-colname="<?php esc_attr_e( 'Actions', 'nine-lead-relay' ); ?>">
 											<?php
 											$has_details = ! empty( $log->request_data ) || ! empty( $log->response_data );
 											$can_retry   = ( 'failed' === $log->status && ! $no_form && ! empty( $log->entry_id ) );
@@ -1159,7 +1177,22 @@ class Nine_Lead_Relay_Admin {
 					<!-- General Tab -->
 					<div class="nine-lead-relay-card">
 						<h2><?php esc_html_e( 'General Settings', 'nine-lead-relay' ); ?></h2>
-						<p><?php esc_html_e( 'Configure general plugin settings.', 'nine-lead-relay' ); ?></p>
+						<?php $alert_settings = Nine_Lead_Relay_Retry::get_alert_settings(); ?>
+						<p><?php esc_html_e( 'If HighLevel is down or busy, a lead is sent again automatically up to 3 times over about two and a half hours.', 'nine-lead-relay' ); ?></p>
+						<form id="nine-lead-relay-alert-settings-form">
+							<p>
+								<label for="nine-lead-relay-alerts-enabled">
+									<input type="checkbox" id="nine-lead-relay-alerts-enabled" value="1" <?php checked( $alert_settings['enabled'] ); ?> />
+									<?php esc_html_e( 'Email me when a lead could not be sent', 'nine-lead-relay' ); ?>
+								</label>
+							</p>
+							<p>
+								<label for="nine-lead-relay-alerts-email"><?php esc_html_e( 'Send to', 'nine-lead-relay' ); ?></label><br />
+								<input type="email" id="nine-lead-relay-alerts-email" class="regular-text" value="<?php echo esc_attr( $alert_settings['email'] ); ?>" required />
+							</p>
+							<p class="description"><?php esc_html_e( 'At most one email an hour. It names the form, entry and error.', 'nine-lead-relay' ); ?></p>
+							<p><button type="submit" class="button button-primary"><?php esc_html_e( 'Save', 'nine-lead-relay' ); ?></button></p>
+						</form>
 					</div>
 
 					<div class="nine-lead-relay-card">
@@ -1204,7 +1237,7 @@ class Nine_Lead_Relay_Admin {
 							<span id="nine-lead-relay-clear-logs-status" style="margin-left: 10px;"></span>
 						</p>
 						<p class="description">
-							<?php esc_html_e( 'Permanently deletes all submission logs from the database. This cannot be undone.', 'nine-lead-relay' ); ?>
+							<?php esc_html_e( 'Permanently deletes all submission logs from the database, and cancels any automatic retries that are waiting. This cannot be undone.', 'nine-lead-relay' ); ?>
 						</p>
 					</div>
 				<?php endif; ?>
@@ -1917,13 +1950,49 @@ class Nine_Lead_Relay_Admin {
 
 		global $wpdb;
 		$table  = NINE_LEAD_RELAY_TABLE_LOGS;
-		$result = $wpdb->query( $wpdb->prepare( 'TRUNCATE TABLE %i', $table ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Admin "clear logs" action on the plugin's own table.
+
+		// Not TRUNCATE: that reuses row IDs, and a send in progress still has one.
+		$result = $wpdb->query( $wpdb->prepare( 'DELETE FROM %i', $table ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Admin "clear logs" action on the plugin's own table.
 
 		if ( false === $result ) {
 			wp_send_json_error( array( 'message' => __( 'Failed to clear logs.', 'nine-lead-relay' ) ) );
 		}
 
 		wp_send_json_success( array( 'message' => __( 'All logs cleared.', 'nine-lead-relay' ) ) );
+	}
+
+	/**
+	 * AJAX: Save the failure email settings.
+	 *
+	 * @since 1.10.0
+	 */
+	public function ajax_save_alert_settings() {
+		check_ajax_referer( 'nine_lead_relay_nonce', 'nonce' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'nine-lead-relay' ) ) );
+		}
+
+		$enabled = isset( $_POST['enabled'] ) && '1' === sanitize_text_field( wp_unslash( $_POST['enabled'] ) );
+		$email   = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+
+		if ( ! is_email( $email ) ) {
+			wp_send_json_error( array( 'message' => __( 'Enter a valid email address.', 'nine-lead-relay' ) ) );
+		}
+
+		$settings = get_option( 'nine_lead_relay_settings', array() );
+		$settings = is_array( $settings ) ? $settings : array();
+
+		// The admin email is not stored, so that emails follow it when it changes.
+		$is_admin_email = 0 === strcasecmp( $email, (string) get_option( 'admin_email' ) );
+
+		$settings['email_notifications_enabled'] = $enabled ? '1' : '0';
+		$settings['notification_email']          = $is_admin_email ? '' : $email;
+		$settings['version']                     = NINE_LEAD_RELAY_VERSION;
+
+		update_option( 'nine_lead_relay_settings', $settings );
+
+		wp_send_json_success( array( 'message' => __( 'Settings saved.', 'nine-lead-relay' ) ) );
 	}
 
 	/**
@@ -1951,6 +2020,18 @@ class Nine_Lead_Relay_Admin {
 
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( array( 'message' => $result->get_error_message() ) );
+		}
+
+		if ( 'success' === $result['status'] && ! empty( $result['opportunity_failed'] ) ) {
+			wp_send_json_error(
+				array(
+					'message' => sprintf(
+						/* translators: %s: error message from HighLevel */
+						__( 'The contact was sent to GoHighLevel, but its opportunity was not created: %s', 'nine-lead-relay' ),
+						isset( $result['response_data']['opportunity']['message'] ) ? $result['response_data']['opportunity']['message'] : __( 'Unknown error.', 'nine-lead-relay' )
+					),
+				)
+			);
 		}
 
 		if ( 'success' === $result['status'] ) {

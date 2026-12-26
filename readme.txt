@@ -4,7 +4,7 @@ Tags: gravity forms, highlevel, gohighlevel, ghl, crm
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.9.1
+Stable tag: 1.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,6 +29,8 @@ Nine Lead Relay is an independent plugin. It is not made, endorsed or supported 
 * Optionally create an opportunity in a pipeline and stage of your choice.
 * Import and export mappings as JSON.
 * Submission log with request, response and one-click retry.
+* If HighLevel is down or busy, the lead is sent again automatically, up to 3 times.
+* An email when a lead still could not be sent. You choose who gets it, or turn it off.
 * Entries Gravity Forms marks as spam are held back, and sent if you mark them "Not Spam".
 
 **Requirements**
@@ -65,7 +67,13 @@ No. Entries that Gravity Forms marks as spam stay in WordPress. If one is a real
 
 = What happens if HighLevel rejects an entry? =
 
-The entry is still saved in Gravity Forms, and the submission log shows the error HighLevel returned. Fix the cause and click Retry.
+The entry is still saved in Gravity Forms, and the submission log shows the error HighLevel returned. You also get an email. Fix the cause and click Retry in the log.
+
+= What happens if HighLevel is down when a form is submitted? =
+
+The plugin tries again after 5 minutes, 30 minutes and 2 hours. If the third retry fails too, it stops and emails you. Retries use WP-Cron, so on a site with very little traffic they can run later than that.
+
+A lead with no email and no phone number is a special case. If the connection breaks while it is being sent, HighLevel may already have it, and the plugin can't look it up. It is not sent again, and you get an email so you can check.
 
 = Can one site send to several HighLevel locations? =
 
@@ -107,6 +115,17 @@ The admin screens use these MIT-licensed libraries, bundled in minified form:
 4. Connect with a HighLevel Private Integration Token.
 
 == Changelog ==
+
+= 1.10.0 =
+* New: leads that fail because HighLevel is down, busy or slow are sent again automatically, up to 3 times.
+* New: an email when a lead could not be sent, at most one an hour. Change the address or turn it off under Settings > General.
+* New: the log shows when the next automatic retry is due.
+* New: a lead is logged before it is sent, so it is not lost if the server stops halfway.
+* Fixed: if HighLevel could not say whether a contact exists, the lead could create a second one. It now waits and tries again.
+* Fixed: clicking Retry while a lead is still being sent no longer sends it twice.
+* Fixed: about 1 in 240 connections saved a token the plugin could not read back, so every lead failed. Updating repairs affected sites.
+* Fixed: a country name HighLevel does not know could make it refuse the whole lead. Countries are now sent as two-letter codes, and an unknown one is left out.
+* Fixed: the Form Map screen no longer runs off the side on phones and tablets, and the log shows its labels on phones.
 
 = 1.9.1 =
 * Fixed: entries Gravity Forms marks as spam are no longer sent to HighLevel. Marking an entry "Not Spam" sends it.

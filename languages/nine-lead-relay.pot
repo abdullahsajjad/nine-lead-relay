@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Nine Lead Relay for Gravity Forms and HighLevel 1.9.1\n"
+"Project-Id-Version: Nine Lead Relay for Gravity Forms and HighLevel 1.10.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nine-lead-relay\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T21:29:15+00:00\n"
+"POT-Creation-Date: 2026-12-26T09:37:12+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: nine-lead-relay\n"
@@ -39,752 +39,785 @@ msgstr ""
 msgid "https://www.abdullahsajjad.dev/"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:60
 #: admin/class-nine-lead-relay-admin.php:61
+#: admin/class-nine-lead-relay-admin.php:62
 msgid "Nine Lead Relay"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:72
 #: admin/class-nine-lead-relay-admin.php:73
+#: admin/class-nine-lead-relay-admin.php:74
 msgid "Form Map"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:82
 #: admin/class-nine-lead-relay-admin.php:83
+#: admin/class-nine-lead-relay-admin.php:84
 msgid "Logs"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:92
 #: admin/class-nine-lead-relay-admin.php:93
+#: admin/class-nine-lead-relay-admin.php:94
 msgid "Settings"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:175
+#: admin/class-nine-lead-relay-admin.php:176
 msgid "Text"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:176
+#: admin/class-nine-lead-relay-admin.php:177
 msgid "Large Text"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:177
+#: admin/class-nine-lead-relay-admin.php:178
 msgid "Number"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:178
+#: admin/class-nine-lead-relay-admin.php:179
 msgid "Currency"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:179
+#: admin/class-nine-lead-relay-admin.php:180
 msgid "Phone"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:180
-#: admin/class-nine-lead-relay-admin.php:833
+#: admin/class-nine-lead-relay-admin.php:181
+#: admin/class-nine-lead-relay-admin.php:834
+#: admin/class-nine-lead-relay-admin.php:858
 msgid "Email"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:181
-#: admin/class-nine-lead-relay-admin.php:831
+#: admin/class-nine-lead-relay-admin.php:182
+#: admin/class-nine-lead-relay-admin.php:832
+#: admin/class-nine-lead-relay-admin.php:856
 msgid "Date"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:182
+#: admin/class-nine-lead-relay-admin.php:183
 msgid "Dropdown"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:183
+#: admin/class-nine-lead-relay-admin.php:184
 msgid "Radio"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:184
+#: admin/class-nine-lead-relay-admin.php:185
 msgid "Multi-select"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:185
+#: admin/class-nine-lead-relay-admin.php:186
 msgid "Checkbox"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:186
+#: admin/class-nine-lead-relay-admin.php:187
 msgid "Text List"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:187
+#: admin/class-nine-lead-relay-admin.php:188
 msgid "File"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:188
+#: admin/class-nine-lead-relay-admin.php:189
 msgid "Tag Action"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:191
+#: admin/class-nine-lead-relay-admin.php:192
 msgid "Hide"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:192
-#: admin/class-nine-lead-relay-admin.php:937
+#: admin/class-nine-lead-relay-admin.php:193
+#: admin/class-nine-lead-relay-admin.php:955
 msgid "View"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:193
-msgid "Are you sure you want to delete all submission logs? This cannot be undone."
-msgstr ""
-
 #: admin/class-nine-lead-relay-admin.php:194
-msgid "Clearing..."
+msgid "Are you sure you want to delete all submission logs? Leads that are waiting for an automatic retry will not be sent. This cannot be undone."
 msgstr ""
 
 #: admin/class-nine-lead-relay-admin.php:195
-msgid "Logs cleared."
+msgid "Clearing..."
 msgstr ""
 
 #: admin/class-nine-lead-relay-admin.php:196
-#: admin/class-nine-lead-relay-admin.php:1923
-msgid "Failed to clear logs."
+msgid "Logs cleared."
 msgstr ""
 
 #: admin/class-nine-lead-relay-admin.php:197
-msgid "Network error."
+#: admin/class-nine-lead-relay-admin.php:1958
+msgid "Failed to clear logs."
 msgstr ""
 
 #: admin/class-nine-lead-relay-admin.php:198
-msgid "This form field allows several choices, but the HighLevel field holds only one. Map it to a multi-select or checkbox field."
+msgid "Network error."
 msgstr ""
 
 #: admin/class-nine-lead-relay-admin.php:199
-msgid "HighLevel file fields can't be filled through the API, so this value will be skipped. Map file uploads to a HighLevel text field to send the file URL."
+msgid "This form field allows several choices, but the HighLevel field holds only one. Map it to a multi-select or checkbox field."
 msgstr ""
 
 #: admin/class-nine-lead-relay-admin.php:200
+msgid "HighLevel file fields can't be filled through the API, so this value will be skipped. Map file uploads to a HighLevel text field to send the file URL."
+msgstr ""
+
+#: admin/class-nine-lead-relay-admin.php:201
 msgid "File uploads should map to a HighLevel text field, which receives the file URL."
 msgstr ""
 
 #. translators: %s: comma-separated list of form choices
-#: admin/class-nine-lead-relay-admin.php:202
+#: admin/class-nine-lead-relay-admin.php:203
 #, php-format
 msgid "No matching HighLevel option for: %s. These are sent as typed and may not show in HighLevel."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:216
-#: admin/class-nine-lead-relay-admin.php:238
-#: admin/class-nine-lead-relay-admin.php:675
-#: admin/class-nine-lead-relay-admin.php:1009
+#: admin/class-nine-lead-relay-admin.php:217
+#: admin/class-nine-lead-relay-admin.php:239
+#: admin/class-nine-lead-relay-admin.php:676
+#: admin/class-nine-lead-relay-admin.php:1027
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
 #. translators: %s: Connections page link
-#: admin/class-nine-lead-relay-admin.php:262
+#: admin/class-nine-lead-relay-admin.php:263
 #, php-format
 msgid "Please %s to GoHighLevel before mapping fields."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:263
+#: admin/class-nine-lead-relay-admin.php:264
 msgid "connect"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:318
+#: admin/class-nine-lead-relay-admin.php:319
 msgid "Forms Mapping Status"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:322
+#: admin/class-nine-lead-relay-admin.php:323
 msgid "Form ID"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:323
+#: admin/class-nine-lead-relay-admin.php:324
 msgid "Form Name"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:324
+#: admin/class-nine-lead-relay-admin.php:325
 msgid "Mapped Fields"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:325
-#: admin/class-nine-lead-relay-admin.php:744
-#: admin/class-nine-lead-relay-admin.php:836
+#: admin/class-nine-lead-relay-admin.php:326
+#: admin/class-nine-lead-relay-admin.php:745
+#: admin/class-nine-lead-relay-admin.php:837
+#: admin/class-nine-lead-relay-admin.php:893
 msgid "Status"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:326
-#: admin/class-nine-lead-relay-admin.php:454
-#: admin/class-nine-lead-relay-admin.php:838
+#: admin/class-nine-lead-relay-admin.php:327
+#: admin/class-nine-lead-relay-admin.php:455
+#: admin/class-nine-lead-relay-admin.php:839
+#: admin/class-nine-lead-relay-admin.php:947
 msgid "Actions"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:345
+#: admin/class-nine-lead-relay-admin.php:346
 msgid "field"
 msgid_plural "fields"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-nine-lead-relay-admin.php:347
+#: admin/class-nine-lead-relay-admin.php:348
 msgid "No mappings"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:353
+#: admin/class-nine-lead-relay-admin.php:354
 msgid "Disable integration"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:353
+#: admin/class-nine-lead-relay-admin.php:354
 msgid "Enable integration"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:356
-#: admin/class-nine-lead-relay-admin.php:1607
+#: admin/class-nine-lead-relay-admin.php:357
+#: admin/class-nine-lead-relay-admin.php:1640
 msgid "Active"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:356
-#: admin/class-nine-lead-relay-admin.php:1607
+#: admin/class-nine-lead-relay-admin.php:357
+#: admin/class-nine-lead-relay-admin.php:1640
 msgid "Paused"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:360
+#: admin/class-nine-lead-relay-admin.php:361
 msgid "Not Configured"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:366
+#: admin/class-nine-lead-relay-admin.php:367
 msgid "Edit Mappings"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:370
+#: admin/class-nine-lead-relay-admin.php:371
 msgid "Delete all mappings for this form"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:385
+#: admin/class-nine-lead-relay-admin.php:386
 msgid "Select Form"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:388
+#: admin/class-nine-lead-relay-admin.php:389
 msgid "No Gravity Forms found. Please create a form first."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:395
+#: admin/class-nine-lead-relay-admin.php:396
 msgid "Choose a Form:"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:397
+#: admin/class-nine-lead-relay-admin.php:398
 msgid "-- Select a Form --"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:405
+#: admin/class-nine-lead-relay-admin.php:406
 msgid "Load Form"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:410
-#: admin/class-nine-lead-relay-admin.php:570
+#: admin/class-nine-lead-relay-admin.php:411
+#: admin/class-nine-lead-relay-admin.php:571
 msgid "Smart Map"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:413
-#: admin/class-nine-lead-relay-admin.php:573
-#: admin/class-nine-lead-relay-admin.php:628
-#: admin/class-nine-lead-relay-admin.php:658
+#: admin/class-nine-lead-relay-admin.php:414
+#: admin/class-nine-lead-relay-admin.php:574
+#: admin/class-nine-lead-relay-admin.php:629
+#: admin/class-nine-lead-relay-admin.php:659
+#: admin/class-nine-lead-relay-admin.php:1194
 msgid "Save"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:416
+#: admin/class-nine-lead-relay-admin.php:417
 msgid "Export mappings (JSON)"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:419
+#: admin/class-nine-lead-relay-admin.php:420
 msgid "Import mappings (JSON)"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:422
-#: admin/class-nine-lead-relay-admin.php:576
+#: admin/class-nine-lead-relay-admin.php:423
+#: admin/class-nine-lead-relay-admin.php:577
 msgid "Close"
 msgstr ""
 
 #. translators: %s: Form name
-#: admin/class-nine-lead-relay-admin.php:440
+#: admin/class-nine-lead-relay-admin.php:441
 #, php-format
 msgid "Field Mappings for \"%s\""
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:446
+#: admin/class-nine-lead-relay-admin.php:447
 msgid "Map Gravity Forms fields to GoHighLevel fields. Changes are saved automatically."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:452
+#: admin/class-nine-lead-relay-admin.php:453
 msgid "Gravity Forms Field"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:453
+#: admin/class-nine-lead-relay-admin.php:454
 msgid "GoHighLevel Field"
 msgstr ""
 
 #. translators: 1: Gravity Forms field type, 2: field ID.
-#: admin/class-nine-lead-relay-admin.php:474
+#: admin/class-nine-lead-relay-admin.php:475
 #, php-format
 msgid "Type: %1$s | ID: %2$s"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:479
+#: admin/class-nine-lead-relay-admin.php:480
 msgid "-- Do Not Map --"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:481
+#: admin/class-nine-lead-relay-admin.php:482
 msgid "Tag Actions"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:487
+#: admin/class-nine-lead-relay-admin.php:488
 msgid "Apply Tag(s)…"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:491
+#: admin/class-nine-lead-relay-admin.php:492
 msgid "Standard Fields"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:506
+#: admin/class-nine-lead-relay-admin.php:507
 msgid "Custom Fields"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:542
+#: admin/class-nine-lead-relay-admin.php:543
 msgid "Remove tag"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:545
+#: admin/class-nine-lead-relay-admin.php:546
 msgid "Tags to apply"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:546
-#: admin/class-nine-lead-relay-admin.php:645
+#: admin/class-nine-lead-relay-admin.php:547
+#: admin/class-nine-lead-relay-admin.php:646
 msgid "Search or add tags…"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:549
+#: admin/class-nine-lead-relay-admin.php:550
 msgid "Applied when this field has a value (e.g. the box is checked)."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:556
+#: admin/class-nine-lead-relay-admin.php:557
 msgid "Mapped"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:559
+#: admin/class-nine-lead-relay-admin.php:560
 msgid "Not Mapped"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:579
+#: admin/class-nine-lead-relay-admin.php:580
 msgid "Clear All"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:589
+#: admin/class-nine-lead-relay-admin.php:590
 msgid "This form has no mappable fields."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:596
+#: admin/class-nine-lead-relay-admin.php:597
 msgid "Opportunity Settings"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:598
+#: admin/class-nine-lead-relay-admin.php:599
 msgid "Optionally create an opportunity in GoHighLevel when this form is submitted."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:605
+#: admin/class-nine-lead-relay-admin.php:606
 msgid "Disabled"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:611
+#: admin/class-nine-lead-relay-admin.php:612
 msgid "Pipeline"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:613
+#: admin/class-nine-lead-relay-admin.php:614
 msgid "-- Select Pipeline --"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:619
+#: admin/class-nine-lead-relay-admin.php:620
 msgid "Stage"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:621
+#: admin/class-nine-lead-relay-admin.php:622
 msgid "-- Select Stage --"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:636
-#: admin/class-nine-lead-relay-admin.php:644
+#: admin/class-nine-lead-relay-admin.php:637
+#: admin/class-nine-lead-relay-admin.php:645
 msgid "Tags"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:638
+#: admin/class-nine-lead-relay-admin.php:639
 msgid "Apply these tags to every contact created or updated by this form. New tag names are created in GoHighLevel automatically."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:747
+#: admin/class-nine-lead-relay-admin.php:748
 msgid "All Statuses"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:748
-#: admin/class-nine-lead-relay-admin.php:895
+#: admin/class-nine-lead-relay-admin.php:749
+#: admin/class-nine-lead-relay-admin.php:897
 msgid "Success"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:749
-#: admin/class-nine-lead-relay-admin.php:905
+#: admin/class-nine-lead-relay-admin.php:750
+#: admin/class-nine-lead-relay-admin.php:907
 msgid "Failed"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:754
+#: admin/class-nine-lead-relay-admin.php:755
 msgid "Form"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:757
+#: admin/class-nine-lead-relay-admin.php:758
 msgid "All Forms"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:768
+#: admin/class-nine-lead-relay-admin.php:769
 msgid "Filter"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:773
+#: admin/class-nine-lead-relay-admin.php:774
 msgid "Clear"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:784
+#: admin/class-nine-lead-relay-admin.php:785
 msgid "No submission logs found."
 msgstr ""
 
 #. translators: 1: first row number, 2: last row number, 3: total rows
-#: admin/class-nine-lead-relay-admin.php:811
+#: admin/class-nine-lead-relay-admin.php:812
 #, php-format
 msgid "Showing %1$d–%2$d of %3$d"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:832
+#: admin/class-nine-lead-relay-admin.php:833
+#: admin/class-nine-lead-relay-admin.php:857
 msgid "Source"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:834
+#: admin/class-nine-lead-relay-admin.php:835
+#: admin/class-nine-lead-relay-admin.php:875
 msgid "Entry ID"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:835
+#: admin/class-nine-lead-relay-admin.php:836
+#: admin/class-nine-lead-relay-admin.php:886
 msgid "HighLevel Contact ID"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:837
+#: admin/class-nine-lead-relay-admin.php:838
+#: admin/class-nine-lead-relay-admin.php:911
 msgid "Error Message"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:845
+#: admin/class-nine-lead-relay-admin.php:847
+#: includes/class-nine-lead-relay-retry.php:631
 msgid "Unknown Form"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:900
+#: admin/class-nine-lead-relay-admin.php:902
 msgid "Pending"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:943
+#: admin/class-nine-lead-relay-admin.php:923
+msgid "Being sent now."
+msgstr ""
+
+#. translators: 1: number of this retry, 2: most retries, 3: time of day.
+#: admin/class-nine-lead-relay-admin.php:932
+#, php-format
+msgid "Automatic retry %1$d of %2$d: %3$s"
+msgstr ""
+
+#: admin/class-nine-lead-relay-admin.php:961
 msgid "Retry"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:973
+#: admin/class-nine-lead-relay-admin.php:991
 msgid "Request Data"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:981
+#: admin/class-nine-lead-relay-admin.php:999
 msgid "Response Data"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1027
+#: admin/class-nine-lead-relay-admin.php:1045
 msgid "Successfully disconnected from GoHighLevel."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1048
+#: admin/class-nine-lead-relay-admin.php:1066
 msgid "Connection"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1051
+#: admin/class-nine-lead-relay-admin.php:1069
 msgid "General"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1061
+#: admin/class-nine-lead-relay-admin.php:1079
 msgid "Connection Status"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1063
+#: admin/class-nine-lead-relay-admin.php:1081
 msgid "Connected"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1067
+#: admin/class-nine-lead-relay-admin.php:1085
 msgid "Location Name"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1071
-#: admin/class-nine-lead-relay-admin.php:1130
+#: admin/class-nine-lead-relay-admin.php:1089
+#: admin/class-nine-lead-relay-admin.php:1148
 msgid "Location ID"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1075
+#: admin/class-nine-lead-relay-admin.php:1093
 msgid "Authentication Type"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1076
-#: admin/class-nine-lead-relay-admin.php:1106
+#: admin/class-nine-lead-relay-admin.php:1094
+#: admin/class-nine-lead-relay-admin.php:1124
 msgid "Private Integration Token"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1079
+#: admin/class-nine-lead-relay-admin.php:1097
 msgid "Connected Since"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1085
+#: admin/class-nine-lead-relay-admin.php:1103
 msgid "Test Connection"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1088
+#: admin/class-nine-lead-relay-admin.php:1106
 msgid "Refresh Fields Cache"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1091
+#: admin/class-nine-lead-relay-admin.php:1109
 msgid "Disconnect"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1095
+#: admin/class-nine-lead-relay-admin.php:1113
 msgid "Available Fields"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1102
+#: admin/class-nine-lead-relay-admin.php:1120
 msgid "Connect to GoHighLevel"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1107
+#: admin/class-nine-lead-relay-admin.php:1125
 msgid "In HighLevel, go to Settings > Private Integrations, create an integration with the scopes below, then paste its token and your Location ID here."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1111
+#: admin/class-nine-lead-relay-admin.php:1129
 msgid "Required scopes"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1112
+#: admin/class-nine-lead-relay-admin.php:1130
 msgid "When creating the Private Integration in GoHighLevel, enable these scopes or the connection will fail with “The token is not authorized for this scope.”"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1115
+#: admin/class-nine-lead-relay-admin.php:1133
 msgid "View Contacts"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1115
+#: admin/class-nine-lead-relay-admin.php:1133
 msgid "(find existing contacts)"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1116
+#: admin/class-nine-lead-relay-admin.php:1134
 msgid "Edit Contacts"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1116
+#: admin/class-nine-lead-relay-admin.php:1134
 msgid "(create &amp; update contacts)"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1117
+#: admin/class-nine-lead-relay-admin.php:1135
 msgid "View Custom Fields"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1117
+#: admin/class-nine-lead-relay-admin.php:1135
 msgid "(field mapping)"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1118
+#: admin/class-nine-lead-relay-admin.php:1136
 msgid "View Tags"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1118
+#: admin/class-nine-lead-relay-admin.php:1136
 msgid "(per-form tag picker)"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1119
+#: admin/class-nine-lead-relay-admin.php:1137
 msgid "View Opportunities"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1119
+#: admin/class-nine-lead-relay-admin.php:1137
 msgid "(pipelines &amp; stages)"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1120
+#: admin/class-nine-lead-relay-admin.php:1138
 msgid "Edit Opportunities"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1120
+#: admin/class-nine-lead-relay-admin.php:1138
 msgid "(create opportunities on submit)"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1121
+#: admin/class-nine-lead-relay-admin.php:1139
 msgid "View Locations"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1121
+#: admin/class-nine-lead-relay-admin.php:1139
 msgid "(optional — only shows the location name)"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1138
+#: admin/class-nine-lead-relay-admin.php:1156
 msgid "Private Token"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1143
+#: admin/class-nine-lead-relay-admin.php:1161
 msgid "Enter your GoHighLevel private integration token."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1150
+#: admin/class-nine-lead-relay-admin.php:1168
 msgid "Connect with Token"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1161
+#: admin/class-nine-lead-relay-admin.php:1179
 msgid "General Settings"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1162
-msgid "Configure general plugin settings."
+#: admin/class-nine-lead-relay-admin.php:1181
+msgid "If HighLevel is down or busy, a lead is sent again automatically up to 3 times over about two and a half hours."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1166
+#: admin/class-nine-lead-relay-admin.php:1186
+msgid "Email me when a lead could not be sent"
+msgstr ""
+
+#: admin/class-nine-lead-relay-admin.php:1190
+msgid "Send to"
+msgstr ""
+
+#: admin/class-nine-lead-relay-admin.php:1193
+msgid "At most one email an hour. It names the form, entry and error."
+msgstr ""
+
+#: admin/class-nine-lead-relay-admin.php:1199
 msgid "Import / Export Field Mappings"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1167
+#: admin/class-nine-lead-relay-admin.php:1200
 msgid "Export a JSON backup of every form's field mappings, or restore them from a previously exported file. Restoring replaces the mappings of each form contained in the backup."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1171
+#: admin/class-nine-lead-relay-admin.php:1204
 msgid "Export All Mappings"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1175
+#: admin/class-nine-lead-relay-admin.php:1208
 msgid "Import Mappings"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1180
+#: admin/class-nine-lead-relay-admin.php:1213
 msgid "The exported file is portable JSON. Form IDs must match on the destination site; forms that are not found on this site are skipped during import."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1185
+#: admin/class-nine-lead-relay-admin.php:1218
 msgid "Submission Logs"
 msgstr ""
 
 #. translators: %d: number of log entries
-#: admin/class-nine-lead-relay-admin.php:1194
+#: admin/class-nine-lead-relay-admin.php:1227
 #, php-format
 msgid "There is currently %d log entry stored in the database."
 msgid_plural "There are currently %d log entries stored in the database."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-nine-lead-relay-admin.php:1202
+#: admin/class-nine-lead-relay-admin.php:1235
 msgid "Clear All Logs"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1207
-msgid "Permanently deletes all submission logs from the database. This cannot be undone."
+#: admin/class-nine-lead-relay-admin.php:1240
+msgid "Permanently deletes all submission logs from the database, and cancels any automatic retries that are waiting. This cannot be undone."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1225
-#: admin/class-nine-lead-relay-admin.php:1267
-#: admin/class-nine-lead-relay-admin.php:1286
-#: admin/class-nine-lead-relay-admin.php:1309
-#: admin/class-nine-lead-relay-admin.php:1339
-#: admin/class-nine-lead-relay-admin.php:1404
-#: admin/class-nine-lead-relay-admin.php:1434
-#: admin/class-nine-lead-relay-admin.php:1468
-#: admin/class-nine-lead-relay-admin.php:1509
-#: admin/class-nine-lead-relay-admin.php:1587
-#: admin/class-nine-lead-relay-admin.php:1628
-#: admin/class-nine-lead-relay-admin.php:1652
-#: admin/class-nine-lead-relay-admin.php:1718
-#: admin/class-nine-lead-relay-admin.php:1775
-#: admin/class-nine-lead-relay-admin.php:1807
-#: admin/class-nine-lead-relay-admin.php:1883
-#: admin/class-nine-lead-relay-admin.php:1915
-#: admin/class-nine-lead-relay-admin.php:1938
+#: admin/class-nine-lead-relay-admin.php:1258
+#: admin/class-nine-lead-relay-admin.php:1300
+#: admin/class-nine-lead-relay-admin.php:1319
+#: admin/class-nine-lead-relay-admin.php:1342
+#: admin/class-nine-lead-relay-admin.php:1372
+#: admin/class-nine-lead-relay-admin.php:1437
+#: admin/class-nine-lead-relay-admin.php:1467
+#: admin/class-nine-lead-relay-admin.php:1501
+#: admin/class-nine-lead-relay-admin.php:1542
+#: admin/class-nine-lead-relay-admin.php:1620
+#: admin/class-nine-lead-relay-admin.php:1661
+#: admin/class-nine-lead-relay-admin.php:1685
+#: admin/class-nine-lead-relay-admin.php:1751
+#: admin/class-nine-lead-relay-admin.php:1808
+#: admin/class-nine-lead-relay-admin.php:1840
+#: admin/class-nine-lead-relay-admin.php:1916
+#: admin/class-nine-lead-relay-admin.php:1948
+#: admin/class-nine-lead-relay-admin.php:1973
+#: admin/class-nine-lead-relay-admin.php:2007
 msgid "Permission denied."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1232
+#: admin/class-nine-lead-relay-admin.php:1265
 msgid "Location ID and Token are required."
 msgstr ""
 
 #. translators: %s: comma-separated list of scope names
-#: admin/class-nine-lead-relay-admin.php:1248
+#: admin/class-nine-lead-relay-admin.php:1281
 #, php-format
 msgid "Connected, but these scopes are missing: %s. Features that use them will be limited until you enable the scopes on the Private Integration in GoHighLevel and reconnect with the new token."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1252
+#: admin/class-nine-lead-relay-admin.php:1285
 msgid "Successfully connected with token!"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1274
+#: admin/class-nine-lead-relay-admin.php:1307
 msgid "Disconnected successfully."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1297
+#: admin/class-nine-lead-relay-admin.php:1330
 msgid "Connection test successful!"
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1348
+#: admin/class-nine-lead-relay-admin.php:1381
 msgid "Missing required parameters."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1384
+#: admin/class-nine-lead-relay-admin.php:1417
 msgid "Failed to save mapping."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1389
+#: admin/class-nine-lead-relay-admin.php:1422
 msgid "Mapping saved successfully."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1410
+#: admin/class-nine-lead-relay-admin.php:1443
 msgid "Invalid mapping ID."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1419
+#: admin/class-nine-lead-relay-admin.php:1452
 msgid "Failed to delete mapping."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1422
+#: admin/class-nine-lead-relay-admin.php:1455
 msgid "Mapping deleted successfully."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1440
-#: admin/class-nine-lead-relay-admin.php:1595
-#: admin/class-nine-lead-relay-admin.php:1661
-#: admin/class-nine-lead-relay-admin.php:1724
-#: admin/class-nine-lead-relay-admin.php:1813
-#: admin/class-nine-lead-relay-admin.php:1889
+#: admin/class-nine-lead-relay-admin.php:1473
+#: admin/class-nine-lead-relay-admin.php:1628
+#: admin/class-nine-lead-relay-admin.php:1694
+#: admin/class-nine-lead-relay-admin.php:1757
+#: admin/class-nine-lead-relay-admin.php:1846
+#: admin/class-nine-lead-relay-admin.php:1922
 msgid "Invalid form ID."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1449
+#: admin/class-nine-lead-relay-admin.php:1482
 msgid "Failed to clear mappings."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1452
+#: admin/class-nine-lead-relay-admin.php:1485
 msgid "All mappings cleared successfully."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1481
+#: admin/class-nine-lead-relay-admin.php:1514
 msgid "This form has no mappings to export."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1488
+#: admin/class-nine-lead-relay-admin.php:1521
 msgid "There are no mappings to export yet."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1515
+#: admin/class-nine-lead-relay-admin.php:1548
 msgid "No file contents were received."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1521
+#: admin/class-nine-lead-relay-admin.php:1554
 msgid "The uploaded file is not valid JSON."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1536
+#: admin/class-nine-lead-relay-admin.php:1569
 msgid "No mappings were imported."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1539
+#: admin/class-nine-lead-relay-admin.php:1572
 msgid "No mappings were imported. The form(s) in this file were not found on this site."
 msgstr ""
 
 #. translators: 1: number of mappings, 2: number of forms
-#: admin/class-nine-lead-relay-admin.php:1547
+#: admin/class-nine-lead-relay-admin.php:1580
 #, php-format
 msgid "Imported %1$d mapping across %2$d form."
 msgid_plural "Imported %1$d mappings across %2$d form(s)."
@@ -792,105 +825,124 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of skipped forms
-#: admin/class-nine-lead-relay-admin.php:1560
+#: admin/class-nine-lead-relay-admin.php:1593
 #, php-format
 msgid "%d form was skipped (not found on this site)."
 msgid_plural "%d forms were skipped (not found on this site)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-nine-lead-relay-admin.php:1604
+#: admin/class-nine-lead-relay-admin.php:1637
 msgid "Failed to update form status."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1608
+#: admin/class-nine-lead-relay-admin.php:1641
 msgid "Integration activated."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1608
+#: admin/class-nine-lead-relay-admin.php:1641
 msgid "Integration paused."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1665
+#: admin/class-nine-lead-relay-admin.php:1698
 msgid "Please select a pipeline and stage."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1703
+#: admin/class-nine-lead-relay-admin.php:1736
 msgid "Failed to save opportunity settings."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1706
+#: admin/class-nine-lead-relay-admin.php:1739
 msgid "Opportunity settings saved."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1785
-#: includes/class-nine-lead-relay-api.php:143
-#: includes/class-nine-lead-relay-api.php:175
-#: includes/class-nine-lead-relay-api.php:214
-#: includes/class-nine-lead-relay-api.php:242
-#: includes/class-nine-lead-relay-api.php:606
-#: includes/class-nine-lead-relay-api.php:629
-#: includes/class-nine-lead-relay-auth.php:332
+#: admin/class-nine-lead-relay-admin.php:1818
+#: includes/class-nine-lead-relay-api.php:166
+#: includes/class-nine-lead-relay-api.php:205
+#: includes/class-nine-lead-relay-api.php:248
+#: includes/class-nine-lead-relay-api.php:276
+#: includes/class-nine-lead-relay-api.php:640
+#: includes/class-nine-lead-relay-api.php:663
+#: includes/class-nine-lead-relay-auth.php:330
 msgid "No HighLevel connection found."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1868
+#: admin/class-nine-lead-relay-admin.php:1901
 msgid "Failed to save tag settings."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1871
+#: admin/class-nine-lead-relay-admin.php:1904
 msgid "Tag settings saved."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1926
+#: admin/class-nine-lead-relay-admin.php:1961
 msgid "All logs cleared."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1944
+#: admin/class-nine-lead-relay-admin.php:1980
+msgid "Enter a valid email address."
+msgstr ""
+
+#: admin/class-nine-lead-relay-admin.php:1995
+msgid "Settings saved."
+msgstr ""
+
+#: admin/class-nine-lead-relay-admin.php:2013
 msgid "Invalid log ID."
 msgstr ""
 
-#: admin/class-nine-lead-relay-admin.php:1957
+#. translators: %s: error message from HighLevel
+#: admin/class-nine-lead-relay-admin.php:2030
+#, php-format
+msgid "The contact was sent to GoHighLevel, but its opportunity was not created: %s"
+msgstr ""
+
+#: admin/class-nine-lead-relay-admin.php:2031
+#: admin/class-nine-lead-relay-admin.php:2046
+msgid "Unknown error."
+msgstr ""
+
+#: admin/class-nine-lead-relay-admin.php:2038
 msgid "Retry succeeded. The contact was sent to GoHighLevel."
 msgstr ""
 
 #. translators: %s: error message from the retry attempt
-#: admin/class-nine-lead-relay-admin.php:1964
+#: admin/class-nine-lead-relay-admin.php:2045
 #, php-format
 msgid "Retry failed: %s"
-msgstr ""
-
-#: admin/class-nine-lead-relay-admin.php:1965
-msgid "Unknown error."
 msgstr ""
 
 #: includes/class-nine-lead-relay-api.php:113
 msgid "API request failed."
 msgstr ""
 
-#: includes/class-nine-lead-relay-api.php:189
+#: includes/class-nine-lead-relay-api.php:142
+msgid "HighLevel sent a reply that could not be read."
+msgstr ""
+
+#: includes/class-nine-lead-relay-api.php:219
 msgid "Email or phone required for lookup."
 msgstr ""
 
-#: includes/class-nine-lead-relay-api.php:296
+#: includes/class-nine-lead-relay-api.php:330
 msgid "No tags to add."
 msgstr ""
 
-#: includes/class-nine-lead-relay-api.php:348
-#: includes/class-nine-lead-relay-api.php:374
+#: includes/class-nine-lead-relay-api.php:382
+#: includes/class-nine-lead-relay-api.php:408
 msgid "No connection found."
 msgstr ""
 
-#: includes/class-nine-lead-relay-auth.php:163
+#: includes/class-nine-lead-relay-auth.php:161
 msgid "Failed to save connection to database."
 msgstr ""
 
-#: includes/class-nine-lead-relay-auth.php:263
+#: includes/class-nine-lead-relay-auth.php:261
 msgid "GoHighLevel rejected this token as invalid. If you just edited the integration's scopes, it was regenerated — copy the new token from GoHighLevel and paste it here."
 msgstr ""
 
 #. translators: %s: comma-separated list of scope names
-#: includes/class-nine-lead-relay-auth.php:279
+#: includes/class-nine-lead-relay-auth.php:277
 #, php-format
 msgid "The token did not grant any of the scopes this plugin needs (%s). Enable them on the Private Integration in GoHighLevel, then reconnect. Note: editing scopes generates a new token, so copy the new value."
 msgstr ""
@@ -903,68 +955,141 @@ msgstr ""
 msgid "This file does not contain any HighLevel field mappings."
 msgstr ""
 
+#. translators: %s: submitted country
+#: includes/class-nine-lead-relay-field-mapper.php:755
+#, php-format
+msgid "Country \"%s\" was not recognized, so it was left out."
+msgstr ""
+
 #. translators: %s: GF field label
-#: includes/class-nine-lead-relay-field-mapper.php:1150
+#: includes/class-nine-lead-relay-field-mapper.php:1348
 #, php-format
 msgid "%s: the HighLevel field has no single or \"Yes\" option to record consent; sent \"Yes\"."
 msgstr ""
 
 #. translators: %s: GF field ID
-#: includes/class-nine-lead-relay-field-mapper.php:1172
+#: includes/class-nine-lead-relay-field-mapper.php:1370
 #, php-format
 msgid "GF field %s"
 msgstr ""
 
 #. translators: 1: GF field label, 2: submitted choice
 #. translators: 1: GF field label, 2: submitted value
-#: includes/class-nine-lead-relay-field-mapper.php:1198
-#: includes/class-nine-lead-relay-field-mapper.php:1229
+#: includes/class-nine-lead-relay-field-mapper.php:1396
+#: includes/class-nine-lead-relay-field-mapper.php:1427
 #, php-format
 msgid "%1$s: \"%2$s\" has no matching option in the HighLevel field; sent as-is."
 msgstr ""
 
 #. translators: %s: GF field label
-#: includes/class-nine-lead-relay-field-mapper.php:1244
+#: includes/class-nine-lead-relay-field-mapper.php:1442
 #, php-format
 msgid "%s: HighLevel file upload fields cannot be filled through the API, so this value was skipped. Map the field to a HighLevel text field to send the file URL instead."
 msgstr ""
 
 #. translators: 1: GF field label, 2: submitted value
-#: includes/class-nine-lead-relay-field-mapper.php:1299
+#: includes/class-nine-lead-relay-field-mapper.php:1497
 #, php-format
 msgid "%1$s: \"%2$s\" could not be read as a date; sent as-is."
 msgstr ""
 
 #. translators: 1: GF field label, 2: submitted value
-#: includes/class-nine-lead-relay-field-mapper.php:1346
+#: includes/class-nine-lead-relay-field-mapper.php:1544
 #, php-format
 msgid "%1$s: \"%2$s\" is not a number; sent as-is."
 msgstr ""
 
-#: includes/class-nine-lead-relay-form-handler.php:391
+#: includes/class-nine-lead-relay-form-handler.php:487
+msgid "HighLevel may have saved this lead. Check there before you click Retry."
+msgstr ""
+
+#: includes/class-nine-lead-relay-form-handler.php:544
+msgid "The send was interrupted before it finished."
+msgstr ""
+
+#: includes/class-nine-lead-relay-form-handler.php:577
+#: includes/class-nine-lead-relay-form-handler.php:663
+msgid "This form no longer exists, so the lead was not sent. Add it in HighLevel by hand."
+msgstr ""
+
+#: includes/class-nine-lead-relay-form-handler.php:579
+msgid "This form no longer has any mapped fields, so the lead was not sent. Map its fields, then click Retry."
+msgstr ""
+
+#: includes/class-nine-lead-relay-form-handler.php:581
+msgid "This form is paused, so the lead was not sent. Switch the form on, then click Retry."
+msgstr ""
+
+#: includes/class-nine-lead-relay-form-handler.php:630
 msgid "Log entry not found."
 msgstr ""
 
-#: includes/class-nine-lead-relay-form-handler.php:395
+#: includes/class-nine-lead-relay-form-handler.php:634
 msgid "Only failed submissions can be retried."
 msgstr ""
 
-#: includes/class-nine-lead-relay-form-handler.php:399
+#: includes/class-nine-lead-relay-form-handler.php:638
 msgid "This log has no Gravity Forms entry to retry."
 msgstr ""
 
+#: includes/class-nine-lead-relay-form-handler.php:646
+msgid "This lead is being sent now. Check again in a minute."
+msgstr ""
+
 #. translators: %d: Gravity Forms entry ID
-#: includes/class-nine-lead-relay-form-handler.php:410
+#: includes/class-nine-lead-relay-form-handler.php:658
 #, php-format
 msgid "Original entry #%d no longer exists; cannot retry."
 msgstr ""
 
-#: includes/class-nine-lead-relay-form-handler.php:495
+#: includes/class-nine-lead-relay-form-handler.php:809
 msgid "New Opportunity"
 msgstr ""
 
+#: includes/class-nine-lead-relay-form-handler.php:828
+msgid "This contact already has an opportunity in this pipeline, and HighLevel is set to allow only one."
+msgstr ""
+
+#: includes/class-nine-lead-relay-retry.php:596
+msgid "The contact was sent, but a later step (tags or opportunity) may not have finished. Check the contact in HighLevel before you add anything."
+msgstr ""
+
+#. translators: 1: site name, 2: number of leads.
+#: includes/class-nine-lead-relay-retry.php:609
+#, php-format
+msgid "[%1$s] %2$d lead needs attention in HighLevel"
+msgid_plural "[%1$s] %2$d leads need attention in HighLevel"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-nine-lead-relay-retry.php:625
+msgid "Nine Lead Relay could not fully send these Gravity Forms entries to HighLevel. The entries are safe in WordPress."
+msgstr ""
+
+#. translators: 1: form name, 2: entry ID, 3: what went wrong.
+#: includes/class-nine-lead-relay-retry.php:637
+#, php-format
+msgid "- %1$s, entry #%2$d: %3$s"
+msgstr ""
+
+#. translators: %d: number of further entries.
+#: includes/class-nine-lead-relay-retry.php:643
+#, php-format
+msgid "- and %d more"
+msgid_plural "- and %d more"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-nine-lead-relay-retry.php:647
+msgid "See the details, and retry failed entries once the cause is fixed:"
+msgstr ""
+
+#: includes/class-nine-lead-relay-retry.php:650
+msgid "Change who gets this email, or turn it off:"
+msgstr ""
+
 #. translators: %s: Gravity Forms plugin name
-#: nine-lead-relay.php:106
+#: nine-lead-relay.php:108
 #, php-format
 msgid "<strong>Nine Lead Relay for Gravity Forms and HighLevel</strong> requires %s to be installed and activated."
 msgstr ""

@@ -116,7 +116,30 @@ class Nine_Lead_Relay_API {
 			return new WP_Error( 'api_error', $error_message, array( 'status' => $code, 'response' => $data ) );
 		}
 
+		if ( ! is_array( $data ) ) {
+			// Some endpoints may have nothing to say, so an empty reply is not an
+			// error here. Anything else, such as an HTML maintenance page, means
+			// HighLevel did not really answer.
+			if ( ! in_array( trim( $response_body ), array( '', 'null' ), true ) ) {
+				return $this->bad_response_error( $code );
+			}
+
+			$data = array();
+		}
+
 		return $data;
+	}
+
+	/**
+	 * Error for a reply that says "OK" but can't be used. Nine_Lead_Relay_Retry
+	 * treats it as temporary.
+	 *
+	 * @since 1.10.0
+	 * @param int $code HTTP status code.
+	 * @return WP_Error
+	 */
+	private function bad_response_error( $code = 200 ) {
+		return new WP_Error( 'bad_response', __( 'HighLevel sent a reply that could not be read.', 'nine-lead-relay' ), array( 'status' => $code ) );
 	}
 
 	/**
@@ -146,7 +169,14 @@ class Nine_Lead_Relay_API {
 		// Add location ID to contact data.
 		$data['locationId'] = $connection->location_id;
 
-		return $this->request( '/contacts/', 'POST', $data );
+		$result = $this->request( '/contacts/', 'POST', $data );
+
+		// Without a contact ID there is no proof that the contact was saved.
+		if ( ! is_wp_error( $result ) && empty( $result['contact']['id'] ) ) {
+			return $this->bad_response_error();
+		}
+
+		return $result;
 	}
 
 	/**
@@ -192,8 +222,12 @@ class Nine_Lead_Relay_API {
 		$endpoint = '/contacts/lookup?' . http_build_query( $params );
 		$result   = $this->request( $endpoint, 'GET' );
 
+		if ( is_wp_error( $result ) ) {
+			return $result;
+		}
+
 		// If contact found, return contact data.
-		if ( ! is_wp_error( $result ) && isset( $result['contact'] ) ) {
+		if ( isset( $result['contact'] ) ) {
 			return $result['contact'];
 		}
 
@@ -206,7 +240,7 @@ class Nine_Lead_Relay_API {
 	 *
 	 * @since 1.0.0
 	 * @param string $email Email address.
-	 * @return string|null Contact ID or null if not found.
+	 * @return string|null|WP_Error Contact ID, null if not found, or an error.
 	 */
 	public function lookup_contact_by_email( $email ) {
 		$connection = $this->auth->get_connection();
@@ -218,7 +252,7 @@ class Nine_Lead_Relay_API {
 		$result   = $this->request( $endpoint, 'GET' );
 
 		if ( is_wp_error( $result ) ) {
-			return null;
+			return $result;
 		}
 
 		// API returns {"contact": {...}} for a match.
@@ -234,7 +268,7 @@ class Nine_Lead_Relay_API {
 	 *
 	 * @since 1.0.0
 	 * @param string $phone Phone number.
-	 * @return string|null Contact ID or null if not found.
+	 * @return string|null|WP_Error Contact ID, null if not found, or an error.
 	 */
 	public function lookup_contact_by_phone( $phone ) {
 		$connection = $this->auth->get_connection();
@@ -246,7 +280,7 @@ class Nine_Lead_Relay_API {
 		$result   = $this->request( $endpoint, 'GET' );
 
 		if ( is_wp_error( $result ) ) {
-			return null;
+			return $result;
 		}
 
 		// API returns {"contact": {...}} for a match.

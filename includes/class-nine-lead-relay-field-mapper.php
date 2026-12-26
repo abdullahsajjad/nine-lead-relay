@@ -745,6 +745,17 @@ class Nine_Lead_Relay_Field_Mapper {
 			if ( 'tags' === $ghl_field_key ) {
 				// Split comma-separated tags.
 				$tags = array_merge( $tags, array_map( 'trim', explode( ',', $value ) ) );
+			} elseif ( 'country' === $ghl_field_key ) {
+				// HighLevel rejects the whole contact when it doesn't know the
+				// country, so an unknown one is left out instead.
+				$country = $this->get_country_code( $value );
+
+				if ( '' === $country ) {
+					/* translators: %s: submitted country */
+					$this->warnings[] = sprintf( __( 'Country "%s" was not recognized, so it was left out.', 'nine-lead-relay' ), sanitize_text_field( $value ) );
+				} else {
+					$contact_data['country'] = $country;
+				}
 			} elseif ( in_array( $ghl_field_key, $standard_fields, true ) ) {
 				// Standard field.
 				$contact_data[ $ghl_field_key ] = sanitize_text_field( $value );
@@ -811,6 +822,193 @@ class Nine_Lead_Relay_Field_Mapper {
 		}
 
 		return $contact_data;
+	}
+
+	/**
+	 * Get the two-letter code for a submitted country.
+	 *
+	 * Accepts a code, a Gravity Forms country name (in English, or in the
+	 * language of the site or the current user) and other common English forms
+	 * of a name. A name that could mean two countries is not guessed.
+	 *
+	 * @since 1.10.0
+	 * @param string $value Submitted country.
+	 * @return string ISO 3166-1 alpha-2 code, or '' when unknown.
+	 */
+	private function get_country_code( $value ) {
+		static $aliases = array(
+			'usa'                                           => 'US',
+			'unitedstatesofamerica'                         => 'US',
+			'unitedstatesus'                                => 'US',
+			'unitedstatesusa'                               => 'US',
+			'unitedstatesofamericausa'                      => 'US',
+			'america'                                       => 'US',
+			'uk'                                            => 'GB',
+			'greatbritain'                                  => 'GB',
+			'unitedkingdomuk'                               => 'GB',
+			'unitedkingdomgb'                               => 'GB',
+			'unitedkingdomofgreatbritainandnorthernireland' => 'GB',
+			'england'                                       => 'GB',
+			'scotland'                                      => 'GB',
+			'wales'                                         => 'GB',
+			'northernireland'                               => 'GB',
+			'republicofireland'                             => 'IE',
+			'irelandrepublicof'                             => 'IE',
+			'uae'                                           => 'AE',
+			'turkey'                                        => 'TR',
+			'czechrepublic'                                 => 'CZ',
+			'southkorea'                                    => 'KR',
+			'republicofkorea'                               => 'KR',
+			'northkorea'                                    => 'KP',
+			'democraticpeoplesrepublicofkorea'              => 'KP',
+			'russia'                                        => 'RU',
+			'iranislamicrepublicof'                         => 'IR',
+			'islamicrepublicofiran'                         => 'IR',
+			'moldovarepublicof'                             => 'MD',
+			'republicofmoldova'                             => 'MD',
+			'boliviaplurinationalstateof'                   => 'BO',
+			'plurinationalstateofbolivia'                   => 'BO',
+			'venezuelabolivarianrepublicof'                 => 'VE',
+			'bolivarianrepublicofvenezuela'                 => 'VE',
+			'taiwanprovinceofchina'                         => 'TW',
+			'micronesiafederatedstatesof'                   => 'FM',
+			'federatedstatesofmicronesia'                   => 'FM',
+			'ivorycoast'                                    => 'CI',
+			'capeverde'                                     => 'CV',
+			'swaziland'                                     => 'SZ',
+			'macedonia'                                     => 'MK',
+			'republicofnorthmacedonia'                      => 'MK',
+			'macedoniatheformeryugoslavrepublicof'          => 'MK',
+			'syria'                                         => 'SY',
+			'syrianarabrepublic'                            => 'SY',
+			'tanzania'                                      => 'TZ',
+			'tanzaniaunitedrepublicof'                      => 'TZ',
+			'unitedrepublicoftanzania'                      => 'TZ',
+			'laos'                                          => 'LA',
+			'brunei'                                        => 'BN',
+			'palestine'                                     => 'PS',
+			'stateofpalestine'                              => 'PS',
+			'palestinianterritory'                          => 'PS',
+			'vaticancity'                                   => 'VA',
+			'vatican'                                       => 'VA',
+			'holyseevaticancitystate'                       => 'VA',
+			'thenetherlands'                                => 'NL',
+			'holland'                                       => 'NL',
+			'burma'                                         => 'MM',
+			'easttimor'                                     => 'TL',
+			'macau'                                         => 'MO',
+			'hongkongsar'                                   => 'HK',
+			'hongkongsarchina'                              => 'HK',
+			'thebahamas'                                    => 'BS',
+			'bahamasthe'                                    => 'BS',
+			'thegambia'                                     => 'GM',
+			'gambiathe'                                     => 'GM',
+			'democraticrepublicofthecongo'                  => 'CD',
+			'congothedemocraticrepublicofthe'               => 'CD',
+			'congokinshasa'                                 => 'CD',
+			'drcongo'                                       => 'CD',
+			'republicofthecongo'                            => 'CG',
+			'congobrazzaville'                              => 'CG',
+			'falklandislandsmalvinas'                       => 'FK',
+			'cocoskeelingislands'                           => 'CC',
+			'britishvirginislands'                          => 'VG',
+			'virginislandsbritish'                          => 'VG',
+			'usvirginislands'                               => 'VI',
+			'unitedstatesvirginislands'                     => 'VI',
+			'virginislandsus'                               => 'VI',
+			'saintmartinfrenchpart'                         => 'MF',
+			'sintmaartendutchpart'                          => 'SX',
+			'saintmartindutchpart'                          => 'SX',
+			'kosovo'                                        => 'XK',
+			'xk'                                            => 'XK',
+		);
+
+		// Countries Gravity Forms offers that are not on HighLevel's list.
+		static $unsupported = array( 'BL', 'BQ', 'CW', 'SS' );
+
+		if ( ! class_exists( 'GF_Field_Address' ) ) {
+			return '';
+		}
+
+		$needle = self::normalize_country( $value );
+
+		if ( isset( $aliases[ $needle ] ) ) {
+			return $aliases[ $needle ];
+		}
+
+		$lists = $this->get_country_lists();
+		$code  = strtoupper( $needle );
+
+		if ( isset( $lists[0][ $code ] ) ) {
+			return in_array( $code, $unsupported, true ) ? '' : $code;
+		}
+
+		$codes = array();
+
+		foreach ( $lists as $names ) {
+			$codes = array_merge( $codes, array_keys( $names, $needle, true ) );
+		}
+
+		$codes = array_unique( $codes );
+		$code  = 1 === count( $codes ) ? (string) reset( $codes ) : '';
+
+		return in_array( $code, $unsupported, true ) ? '' : $code;
+	}
+
+	/**
+	 * Get Gravity Forms' country names, normalized, in every language a value
+	 * may be in: the current one, the site's and English.
+	 *
+	 * @since 1.10.0
+	 * @return array[] Lists of code => name.
+	 */
+	private function get_country_lists() {
+		$site    = get_locale();
+		$address = new GF_Field_Address();
+		$lists   = array( $address->get_default_countries() );
+
+		// In wp-admin the language is the user's, not the one of the form.
+		if ( determine_locale() !== $site && switch_to_locale( $site ) ) {
+			// WordPress may not find Gravity Forms' own translation folder.
+			GFCommon::load_gf_text_domain();
+			$lists[] = $address->get_default_countries();
+
+			restore_previous_locale();
+			GFCommon::load_gf_text_domain();
+		}
+
+		$english = static function ( $translation, $text ) {
+			return $text;
+		};
+
+		// "Georgia" is translated with a context, to tell it from the US state.
+		add_filter( 'gettext_gravityforms', $english, PHP_INT_MAX, 2 );
+		add_filter( 'gettext_with_context_gravityforms', $english, PHP_INT_MAX, 2 );
+		$lists[] = $address->get_default_countries();
+		remove_filter( 'gettext_gravityforms', $english, PHP_INT_MAX );
+		remove_filter( 'gettext_with_context_gravityforms', $english, PHP_INT_MAX );
+
+		foreach ( $lists as $i => $names ) {
+			$lists[ $i ] = array_map( array( __CLASS__, 'normalize_country' ), $names );
+		}
+
+		return $lists;
+	}
+
+	/**
+	 * Normalize a country name for comparison: ignores case, accents, spaces
+	 * and punctuation.
+	 *
+	 * @since 1.10.0
+	 * @param string $name Country name.
+	 * @return string
+	 */
+	private static function normalize_country( $name ) {
+		// A fixed locale, because "ö" would otherwise become "oe" in German only.
+		$name = remove_accents( html_entity_decode( (string) $name, ENT_QUOTES, 'UTF-8' ), 'en_US' );
+		$name = (string) preg_replace( '/[^\p{L}\p{M}\p{N}]+/u', '', $name );
+
+		return function_exists( 'mb_strtolower' ) ? mb_strtolower( $name, 'UTF-8' ) : strtolower( $name );
 	}
 
 	/**

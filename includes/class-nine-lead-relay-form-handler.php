@@ -19,11 +19,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Nine_Lead_Relay_Form_Handler {
 
 	/**
+	 * Whether the last retry_submission() call wrote its outcome to the log.
+	 *
+	 * @var bool
+	 */
+	private $last_update_saved = false;
+
+	/**
 	 * Initialize the class.
 	 *
 	 * @since 1.0.0
+	 * @param bool $register_hooks Whether to hook into Gravity Forms.
 	 */
-	public function __construct() {
+	public function __construct( $register_hooks = true ) {
+		if ( ! $register_hooks ) {
+			return;
+		}
+
 		// Hook into Gravity Forms after submission.
 		add_action( 'gform_after_submission', array( $this, 'handle_submission' ), 10, 2 );
 
@@ -45,6 +57,10 @@ class Nine_Lead_Relay_Form_Handler {
 			return;
 		}
 
+		// An update can arrive before anyone opens the admin, so make sure the
+		// log table is current before writing to it.
+		nine_lead_relay_maybe_upgrade();
+
 		require_once NINE_LEAD_RELAY_PATH . 'includes/class-nine-lead-relay-field-mapper.php';
 		$mapper = new Nine_Lead_Relay_Field_Mapper();
 
@@ -54,10 +70,23 @@ class Nine_Lead_Relay_Form_Handler {
 			return;
 		}
 
-		// Run the full sequence and insert a new log row with the outcome.
-		$result = $this->process_entry( $entry, $form );
+		// Log the lead before it is sent, so it is not lost if PHP dies halfway.
+		$lock   = Nine_Lead_Relay_Retry::new_lock();
+		$log_id = $this->log_start( $form['id'], $entry['id'], $lock );
+		$result = $this->process_entry( $entry, $form, $log_id ? $this->get_progress_callback( $log_id, $lock ) : null );
 
-		$this->log_submission(
+		if ( $log_id && $this->update_log( $log_id, $result, $lock ) ) {
+			Nine_Lead_Relay_Retry::handle_result( $log_id, $result );
+			return;
+		}
+
+		// Something else already recorded an outcome for this row.
+		if ( $log_id && $this->log_exists( $log_id ) ) {
+			return;
+		}
+
+		// The row could not be saved, or the logs were cleared during the send.
+		$log_id = $this->log_submission(
 			$form['id'],
 			$entry['id'],
 			$result['contact_id'],
@@ -66,13 +95,14 @@ class Nine_Lead_Relay_Form_Handler {
 			$result['response_data'],
 			$result['error_message']
 		);
+
+		Nine_Lead_Relay_Retry::handle_result( $log_id, $result );
 	}
 
 	/**
 	 * Send an entry that was held back as spam once it is marked "Not Spam".
 	 *
-	 * Entries that already have a log row were handled before (sent, or failed
-	 * and waiting for a retry), so they are skipped to avoid a second contact
+	 * Entries that were already sent are skipped, to avoid a second contact
 	 * update or a duplicate opportunity.
 	 *
 	 * @since 1.9.1
@@ -85,7 +115,16 @@ class Nine_Lead_Relay_Form_Handler {
 			return;
 		}
 
-		if ( $this->has_log( $entry_id ) ) {
+		nine_lead_relay_maybe_upgrade();
+
+		$log = $this->get_latest_log( $entry_id );
+
+		if ( $log ) {
+			// Marking an entry as spam cancels its automatic retries, so start
+			// them again now that it is a real lead.
+			if ( Nine_Lead_Relay_Retry::is_ready() && 'failed' === $log->status && null === $log->next_retry_at && Nine_Lead_Relay_Retry::MAYBE_SAVED !== (int) $log->retry_count ) {
+				$this->restart_failed( $log->id );
+			}
 			return;
 		}
 
@@ -105,25 +144,44 @@ class Nine_Lead_Relay_Form_Handler {
 	}
 
 	/**
-	 * Whether an entry already has a row in the submission log.
+	 * Send a failed lead again now that it is no longer spam.
 	 *
-	 * @since 1.9.1
-	 * @param int $entry_id Entry ID.
-	 * @return bool
+	 * @since 1.10.0
+	 * @param int $log_id Log row ID.
 	 */
-	private function has_log( $entry_id ) {
+	private function restart_failed( $log_id ) {
+		if ( Nine_Lead_Relay_Retry::get_delays() ) {
+			Nine_Lead_Relay_Retry::restart( $log_id );
+			return;
+		}
+
+		// Automatic retries are switched off, so send it here and now.
+		$result = $this->retry_submission( $log_id );
+
+		if ( ! is_wp_error( $result ) ) {
+			Nine_Lead_Relay_Retry::handle_result( $log_id, $result );
+		}
+	}
+
+	/**
+	 * Get an entry's latest row in the submission log.
+	 *
+	 * @since 1.10.0
+	 * @param int $entry_id Entry ID.
+	 * @return object|null Log row. Without the 1.10.0 columns if the database
+	 *                     could not be upgraded.
+	 */
+	private function get_latest_log( $entry_id ) {
 		global $wpdb;
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$log_id = $wpdb->get_var(
+		return $wpdb->get_row(
 			$wpdb->prepare(
-				'SELECT id FROM %i WHERE entry_id = %d LIMIT 1',
+				'SELECT * FROM %i WHERE entry_id = %d ORDER BY id DESC LIMIT 1',
 				NINE_LEAD_RELAY_TABLE_LOGS,
 				absint( $entry_id )
 			)
 		);
-
-		return null !== $log_id;
 	}
 
 	/**
@@ -137,17 +195,30 @@ class Nine_Lead_Relay_Form_Handler {
 	 * reflects any configuration changes made since the original attempt.
 	 *
 	 * @since 1.5.2
-	 * @param array $entry Gravity Forms entry data.
-	 * @param array $form  Gravity Forms form data.
+	 * @param array         $entry    Gravity Forms entry data.
+	 * @param array         $form     Gravity Forms form data.
+	 * @param callable|null $progress Called as the send reaches a point that must
+	 *                                be on record in case PHP dies after it. Gets
+	 *                                one of these, plus the contact ID and data
+	 *                                with the last one:
+	 *                                'maybe_saved'   the contact is about to be
+	 *                                                created and could not be
+	 *                                                found again.
+	 *                                'not_saved'     it was not created after all.
+	 *                                'contact_saved' the contact is in HighLevel;
+	 *                                                tags and opportunity follow.
 	 * @return array {
 	 *     @type string      $status        'success' or 'failed'.
 	 *     @type string|null $contact_id    HighLevel contact ID on success, else null.
 	 *     @type array       $request_data  Contact payload sent (or empty).
 	 *     @type array       $response_data API response (or empty).
 	 *     @type string|null $error_message Error text on failure, else null.
+	 *     @type bool        $temporary     Whether a later retry may succeed.
+	 *     @type bool        $alert         Whether the site owner should hear about the failure.
+	 *     @type bool        $opportunity_failed Whether only the opportunity failed.
 	 * }
 	 */
-	public function process_entry( $entry, $form ) {
+	public function process_entry( $entry, $form, $progress = null ) {
 		require_once NINE_LEAD_RELAY_PATH . 'includes/class-nine-lead-relay-auth.php';
 		require_once NINE_LEAD_RELAY_PATH . 'includes/class-nine-lead-relay-api.php';
 		require_once NINE_LEAD_RELAY_PATH . 'includes/class-nine-lead-relay-field-mapper.php';
@@ -160,7 +231,10 @@ class Nine_Lead_Relay_Form_Handler {
 		$connection = $auth->get_connection();
 
 		if ( ! $connection ) {
-			return $this->build_result( 'failed', null, array(), array(), 'No HighLevel connection found.' );
+			$result = $this->build_result( 'failed', null, array(), array(), 'No HighLevel connection found.' );
+			// Only a problem if this form was meant to send leads.
+			$result['alert'] = ! empty( $mapper->get_mappings( $form['id'] ) );
+			return $result;
 		}
 
 		// Get mappings for this form.
@@ -195,7 +269,19 @@ class Nine_Lead_Relay_Form_Handler {
 		unset( $contact_data['tags'] );
 
 		// Try to find existing contact by email or phone.
-		$existing_contact_id = $this->lookup_contact( $api, $contact_data );
+		$can_find_again      = false;
+		$existing_contact_id = $this->lookup_contact( $api, $contact_data, $can_find_again );
+
+		// Creating the contact without knowing whether it exists could make a
+		// duplicate, so nothing is sent until HighLevel can answer.
+		if ( is_wp_error( $existing_contact_id ) ) {
+			$failure              = $this->build_result( 'failed', null, $contact_data, $this->with_warnings( array(), $warnings ), $existing_contact_id->get_error_message() );
+			$failure['alert']     = true;
+			$failure['temporary'] = true;
+			return $failure;
+		}
+
+		$maybe_saved = false;
 
 		// Create or update contact.
 		if ( $existing_contact_id ) {
@@ -220,16 +306,41 @@ class Nine_Lead_Relay_Form_Handler {
 				$contact_data['tags'] = $tags_to_apply;
 			}
 
+			if ( ! $can_find_again && $progress ) {
+				call_user_func( $progress, 'maybe_saved' );
+			}
+
 			// Create new contact.
 			$result = $api->create_contact( $contact_data );
+
+			// After a timeout or a server error the contact may be in HighLevel. A
+			// retry looks it up first, but only if a lookup can find it.
+			$maybe_saved = ! $can_find_again && is_wp_error( $result ) && Nine_Lead_Relay_Retry::is_temporary( $result ) && ! Nine_Lead_Relay_Retry::was_not_processed( $result );
+
+			if ( ! $can_find_again && ! $maybe_saved && $progress ) {
+				call_user_func( $progress, 'not_saved' );
+			}
 		}
 
 		// Handle result.
 		if ( is_wp_error( $result ) ) {
-			return $this->build_result( 'failed', null, $contact_data, $this->with_warnings( array(), $warnings ), $result->get_error_message() );
+			$failure              = $this->build_result( 'failed', null, $contact_data, $this->with_warnings( array(), $warnings ), $result->get_error_message() );
+			$failure['alert']     = true;
+			$failure['temporary'] = ! $maybe_saved && Nine_Lead_Relay_Retry::is_temporary( $result );
+
+			if ( $maybe_saved ) {
+				$failure['error_message'] .= ' ' . $this->get_maybe_saved_message();
+			}
+
+			return $failure;
 		}
 
 		$contact_id = $existing_contact_id ? $existing_contact_id : ( isset( $result['contact']['id'] ) ? $result['contact']['id'] : null );
+
+		// From here on this lead must not be sent again.
+		if ( $progress ) {
+			call_user_func( $progress, 'contact_saved', $contact_id, $contact_data );
+		}
 
 		// For existing contacts, apply tags additively so their current tags are
 		// preserved (the update body deliberately omits tags). Best-effort: a
@@ -259,7 +370,10 @@ class Nine_Lead_Relay_Form_Handler {
 				: $tags_result;
 		}
 
-		return $this->build_result( 'success', $contact_id, $contact_data, $this->with_warnings( $response_data, $warnings ), null );
+		$success                       = $this->build_result( 'success', $contact_id, $contact_data, $this->with_warnings( $response_data, $warnings ), null );
+		$success['opportunity_failed'] = isset( $opportunity_result['status'] ) && 'failed' === $opportunity_result['status'];
+
+		return $success;
 	}
 
 	/**
@@ -351,12 +465,134 @@ class Nine_Lead_Relay_Form_Handler {
 	 */
 	private function build_result( $status, $contact_id, $request_data, $response_data, $error_message ) {
 		return array(
-			'status'        => $status,
-			'contact_id'    => $contact_id,
-			'request_data'  => $request_data,
-			'response_data' => $response_data,
-			'error_message' => $error_message,
+			'status'             => $status,
+			'contact_id'         => $contact_id,
+			'request_data'       => $request_data,
+			'response_data'      => $response_data,
+			'error_message'      => $error_message,
+			'temporary'          => false,
+			'alert'              => false,
+			'opportunity_failed' => false,
 		);
+	}
+
+	/**
+	 * What to tell the owner when a lead that can't be looked up may already be
+	 * in HighLevel.
+	 *
+	 * @since 1.10.0
+	 * @return string
+	 */
+	private function get_maybe_saved_message() {
+		return __( 'HighLevel may have saved this lead. Check there before you click Retry.', 'nine-lead-relay' );
+	}
+
+	/**
+	 * Get a process_entry() progress callback that keeps a log row up to date,
+	 * so the right thing happens if PHP dies during the send.
+	 *
+	 * @since 1.10.0
+	 * @param int    $log_id Log row ID.
+	 * @param string $lock   Lock held on the row.
+	 * @return callable
+	 */
+	private function get_progress_callback( $log_id, $lock ) {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$retry_count = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT retry_count FROM %i WHERE id = %d', NINE_LEAD_RELAY_TABLE_LOGS, $log_id ) );
+
+		return function ( $step, $contact_id = null, $contact_data = array() ) use ( $log_id, $lock, $retry_count ) {
+			global $wpdb;
+
+			$data  = array( 'retry_count' => $retry_count );
+			$where = array(
+				'id'           => $log_id,
+				'locked_until' => $lock,
+			);
+
+			if ( 'maybe_saved' === $step ) {
+				$data['retry_count']   = Nine_Lead_Relay_Retry::MAYBE_SAVED;
+				$data['error_message'] = $this->get_interrupted_message() . ' ' . $this->get_maybe_saved_message();
+			} elseif ( 'contact_saved' === $step ) {
+				$data['status']         = 'success';
+				$data['ghl_contact_id'] = $contact_id;
+				$data['request_data']   = wp_json_encode( $contact_data );
+				$data['error_message']  = Nine_Lead_Relay_Retry::get_unfinished_message();
+				$data['next_retry_at']  = $lock;
+
+				// True no matter who holds the row now.
+				unset( $where['locked_until'] );
+			}
+
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->update( NINE_LEAD_RELAY_TABLE_LOGS, $data, $where );
+
+			if ( 'contact_saved' === $step ) {
+				Nine_Lead_Relay_Retry::schedule_next();
+			}
+		};
+	}
+
+	/**
+	 * Error shown for a send that never finished.
+	 *
+	 * @since 1.10.0
+	 * @return string
+	 */
+	private function get_interrupted_message() {
+		return __( 'The send was interrupted before it finished.', 'nine-lead-relay' );
+	}
+
+	/**
+	 * Run an automatic retry for a log row that Nine_Lead_Relay_Retry claimed.
+	 *
+	 * Stops quietly if the entry has since been marked as spam, trashed or
+	 * deleted. If the entry is a real lead but its form can't send it any more,
+	 * the site owner is told.
+	 *
+	 * @since 1.10.0
+	 * @param int    $log_id      Log row ID.
+	 * @param int    $retry_count Automatic retries made, including this one.
+	 * @param string $lock        Lock held on the row.
+	 */
+	public function auto_retry( $log_id, $retry_count, $lock ) {
+		global $wpdb;
+
+		require_once NINE_LEAD_RELAY_PATH . 'includes/class-nine-lead-relay-field-mapper.php';
+		$mapper = new Nine_Lead_Relay_Field_Mapper();
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$log   = $wpdb->get_row( $wpdb->prepare( 'SELECT form_id, entry_id FROM %i WHERE id = %d', NINE_LEAD_RELAY_TABLE_LOGS, $log_id ) );
+		$entry = $log && class_exists( 'GFAPI' ) ? GFAPI::get_entry( $log->entry_id ) : null;
+
+		if ( ! is_array( $entry ) || 'active' !== $entry['status'] ) {
+			$this->stop_retries( $log_id, $lock );
+			return;
+		}
+
+		$problem = null;
+
+		if ( ! GFAPI::get_form( $log->form_id ) ) {
+			$problem = __( 'This form no longer exists, so the lead was not sent. Add it in HighLevel by hand.', 'nine-lead-relay' );
+		} elseif ( empty( $mapper->get_mappings( $log->form_id ) ) ) {
+			$problem = __( 'This form no longer has any mapped fields, so the lead was not sent. Map its fields, then click Retry.', 'nine-lead-relay' );
+		} elseif ( ! $mapper->is_form_enabled( $log->form_id ) ) {
+			$problem = __( 'This form is paused, so the lead was not sent. Switch the form on, then click Retry.', 'nine-lead-relay' );
+		}
+
+		if ( $problem ) {
+			if ( $this->stop_retries( $log_id, $lock, $problem ) ) {
+				Nine_Lead_Relay_Retry::queue_alert( $log_id );
+			}
+			return;
+		}
+
+		$result = $this->retry_submission( $log_id, $lock );
+
+		if ( ! is_wp_error( $result ) && $this->last_update_saved ) {
+			Nine_Lead_Relay_Retry::handle_result( $log_id, $result, $retry_count );
+		}
 	}
 
 	/**
@@ -369,14 +605,17 @@ class Nine_Lead_Relay_Form_Handler {
 	 * Gravity Forms entry can be retried.
 	 *
 	 * @since 1.5.2
-	 * @param int $log_id Log row ID.
+	 * @param int         $log_id Log row ID.
+	 * @param string|null $lock   Lock already held on the row (automatic retry),
+	 *                            or null to get one here.
 	 * @return array|WP_Error Updated result array on completion, WP_Error if
 	 *                        the retry could not be attempted at all.
 	 */
-	public function retry_submission( $log_id ) {
+	public function retry_submission( $log_id, $lock = null ) {
 		global $wpdb;
 
-		$log_id = absint( $log_id );
+		$log_id                  = absint( $log_id );
+		$this->last_update_saved = false;
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$log = $wpdb->get_row(
@@ -399,6 +638,15 @@ class Nine_Lead_Relay_Form_Handler {
 			return new WP_Error( 'no_entry', __( 'This log has no Gravity Forms entry to retry.', 'nine-lead-relay' ) );
 		}
 
+		if ( null === $lock && Nine_Lead_Relay_Retry::is_ready() ) {
+			$lock = Nine_Lead_Relay_Retry::lock( $log_id );
+
+			// Without the columns for a lock, it is sent as before 1.10.0.
+			if ( ! $lock && Nine_Lead_Relay_Retry::is_ready() ) {
+				return new WP_Error( 'locked', __( 'This lead is being sent now. Check again in a minute.', 'nine-lead-relay' ) );
+			}
+		}
+
 		$entry = GFAPI::get_entry( $log->entry_id );
 		$form  = GFAPI::get_form( $log->form_id );
 
@@ -410,42 +658,108 @@ class Nine_Lead_Relay_Form_Handler {
 				__( 'Original entry #%d no longer exists; cannot retry.', 'nine-lead-relay' ),
 				absint( $log->entry_id )
 			);
-			$this->update_log( $log_id, $this->build_result( 'failed', null, array(), array(), $message ) );
+
+			if ( ! is_wp_error( $entry ) && ! empty( $entry ) ) {
+				$message = __( 'This form no longer exists, so the lead was not sent. Add it in HighLevel by hand.', 'nine-lead-relay' );
+			}
+
+			$this->stop_retries( $log_id, $lock, $message );
 			return new WP_Error( 'entry_missing', $message );
 		}
 
-		$result = $this->process_entry( $entry, $form );
+		$result = $this->process_entry( $entry, $form, $lock ? $this->get_progress_callback( $log_id, $lock ) : null );
 
-		$this->update_log( $log_id, $result );
+		$this->last_update_saved = $this->update_log( $log_id, $result, $lock );
+
+		if ( ! $this->last_update_saved || ! $lock ) {
+			return $result;
+		}
+
+		// Whoever clicked Retry sees the outcome, so a failure sends no email. A
+		// waiting automatic retry stays in place while it could still succeed.
+		if ( 'success' === $result['status'] || ! $result['temporary'] ) {
+			Nine_Lead_Relay_Retry::set_next_retry( $log_id, null );
+		}
+
+		if ( 'success' === $result['status'] ) {
+			Nine_Lead_Relay_Retry::set_alert_state( $log_id, Nine_Lead_Relay_Retry::ALERT_NONE );
+		}
 
 		return $result;
 	}
 
 	/**
-	 * Update an existing log row with a new outcome (used by retries).
+	 * Update an existing log row with a new outcome, and release its lock.
+	 *
+	 * A failure is only written while this process still holds the row, so it
+	 * can't overwrite the outcome of a later attempt.
 	 *
 	 * @since 1.5.2
-	 * @param int   $log_id Log row ID.
-	 * @param array $result Result array from process_entry()/build_result().
+	 * @param int         $log_id Log row ID.
+	 * @param array       $result Result array from process_entry()/build_result().
+	 * @param string|null $lock   Lock held on the row, or null if there is none.
+	 * @return bool Whether the outcome was written.
 	 */
-	private function update_log( $log_id, $result ) {
+	private function update_log( $log_id, $result, $lock ) {
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$wpdb->update(
-			NINE_LEAD_RELAY_TABLE_LOGS,
-			array(
-				'ghl_contact_id' => $result['contact_id'],
-				'status'         => $result['status'],
-				'request_data'   => wp_json_encode( $result['request_data'] ),
-				'response_data'  => wp_json_encode( $result['response_data'] ),
-				'error_message'  => $result['error_message'],
-				'created_at'     => current_time( 'mysql' ),
-			),
-			array( 'id' => absint( $log_id ) ),
-			array( '%s', '%s', '%s', '%s', '%s', '%s' ),
-			array( '%d' )
+		$data  = array(
+			'ghl_contact_id' => $result['contact_id'],
+			'status'         => $result['status'],
+			'request_data'   => wp_json_encode( $result['request_data'] ),
+			'response_data'  => wp_json_encode( $result['response_data'] ),
+			'error_message'  => $result['error_message'],
+			'created_at'     => current_time( 'mysql' ),
 		);
+		$where = array( 'id' => absint( $log_id ) );
+
+		if ( $lock ) {
+			$data['locked_until'] = null;
+
+			if ( 'success' !== $result['status'] ) {
+				$where['status']       = 'failed';
+				$where['locked_until'] = $lock;
+			} elseif ( empty( $result['opportunity_failed'] ) ) {
+				// Nothing left to do or to tell anyone about.
+				$data['next_retry_at'] = null;
+			}
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		return (bool) $wpdb->update( NINE_LEAD_RELAY_TABLE_LOGS, $data, $where );
+	}
+
+	/**
+	 * End the retries of a locked row without sending it.
+	 *
+	 * @since 1.10.0
+	 * @param int         $log_id  Log row ID.
+	 * @param string|null $lock    Lock held on the row, or null if there is none.
+	 * @param string|null $message New error to show, or null to keep the old one.
+	 * @return bool Whether the row was updated.
+	 */
+	private function stop_retries( $log_id, $lock, $message = null ) {
+		global $wpdb;
+
+		$data  = array();
+		$where = array(
+			'id'     => absint( $log_id ),
+			'status' => 'failed',
+		);
+
+		if ( null !== $message ) {
+			$data['error_message'] = $message;
+			$data['created_at']    = current_time( 'mysql' );
+		}
+
+		if ( $lock ) {
+			$data['next_retry_at'] = null;
+			$data['locked_until']  = null;
+			$where['locked_until'] = $lock;
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		return (bool) $wpdb->update( NINE_LEAD_RELAY_TABLE_LOGS, $data, $where );
 	}
 
 	/**
@@ -504,6 +818,16 @@ class Nine_Lead_Relay_Form_Handler {
 		);
 
 		$result = $api->create_opportunity( $opp_data );
+
+		// Unless the sub-account allows more, HighLevel keeps one opportunity per
+		// contact in each pipeline. For a returning contact that is normal, so it
+		// is logged but not reported as a failure.
+		if ( is_wp_error( $result ) && false !== stripos( $result->get_error_message(), 'duplicate opportunity' ) ) {
+			return array(
+				'status'  => 'not_created',
+				'message' => __( 'This contact already has an opportunity in this pipeline, and HighLevel is set to allow only one.', 'nine-lead-relay' ),
+			);
+		}
 
 		if ( is_wp_error( $result ) ) {
 			return array(
@@ -584,27 +908,105 @@ class Nine_Lead_Relay_Form_Handler {
 	/**
 	 * Lookup existing contact by email or phone.
 	 *
+	 * An error that will not go away by itself, such as a missing scope, counts
+	 * as "not found".
+	 *
 	 * @since 1.0.0
-	 * @param Nine_Lead_Relay_API $api          API instance.
-	 * @param array           $contact_data Contact data.
-	 * @return string|null Contact ID or null.
+	 * @param Nine_Lead_Relay_API $api            API instance.
+	 * @param array               $contact_data   Contact data.
+	 * @param bool                $can_find_again Set to whether a lookup worked, so
+	 *                                            that the contact could be found
+	 *                                            once it exists.
+	 * @return string|null|WP_Error Contact ID, null, or an error if HighLevel
+	 *                              can't answer right now.
 	 */
-	private function lookup_contact( $api, $contact_data ) {
-		if ( ! empty( $contact_data['email'] ) ) {
-			$id = $api->lookup_contact_by_email( $contact_data['email'] );
-			if ( ! empty( $id ) && ! is_wp_error( $id ) ) {
-				return $id;
-			}
-		}
+	private function lookup_contact( $api, $contact_data, &$can_find_again ) {
+		$can_find_again = false;
 
-		if ( ! empty( $contact_data['phone'] ) ) {
-			$id = $api->lookup_contact_by_phone( $contact_data['phone'] );
-			if ( ! empty( $id ) && ! is_wp_error( $id ) ) {
+		foreach ( array( 'email', 'phone' ) as $field ) {
+			if ( empty( $contact_data[ $field ] ) ) {
+				continue;
+			}
+
+			$id = 'email' === $field
+				? $api->lookup_contact_by_email( $contact_data['email'] )
+				: $api->lookup_contact_by_phone( $contact_data['phone'] );
+
+			if ( is_wp_error( $id ) ) {
+				if ( Nine_Lead_Relay_Retry::is_temporary( $id ) ) {
+					return $id;
+				}
+				continue;
+			}
+
+			$can_find_again = true;
+
+			if ( ! empty( $id ) ) {
 				return $id;
 			}
 		}
 
 		return null;
+	}
+
+	/**
+	 * Log a submission that is about to be sent, as an interrupted send that is
+	 * due for a retry. The outcome replaces this when the send finishes.
+	 *
+	 * @since 1.10.0
+	 * @param int    $form_id  Form ID.
+	 * @param int    $entry_id Entry ID.
+	 * @param string $lock     Lock to put on the row.
+	 * @return int Log row ID, or 0 if it could not be saved.
+	 */
+	private function log_start( $form_id, $entry_id, $lock ) {
+		global $wpdb;
+
+		if ( ! Nine_Lead_Relay_Retry::is_ready() ) {
+			return 0;
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+		$saved = $wpdb->insert(
+			NINE_LEAD_RELAY_TABLE_LOGS,
+			array(
+				'form_id'       => $form_id,
+				'entry_id'      => $entry_id,
+				'status'        => 'failed',
+				'error_message' => $this->get_interrupted_message(),
+				'next_retry_at' => $lock,
+				'locked_until'  => $lock,
+				'created_at'    => current_time( 'mysql' ),
+			),
+			array( '%d', '%d', '%s', '%s', '%s', '%s', '%s' )
+		);
+
+		if ( ! $saved ) {
+			// The lead is sent either way, and logged afterwards.
+			Nine_Lead_Relay_Activator::repair_tables();
+			return 0;
+		}
+
+		$log_id = (int) $wpdb->insert_id;
+
+		// The event stays after a normal send, and finds nothing to do.
+		Nine_Lead_Relay_Retry::schedule_next();
+
+		return $log_id;
+	}
+
+	/**
+	 * Whether a log row is still there.
+	 *
+	 * @since 1.10.0
+	 * @param int $log_id Log row ID.
+	 * @return bool
+	 */
+	private function log_exists( $log_id ) {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		return (bool) $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i WHERE id = %d', NINE_LEAD_RELAY_TABLE_LOGS, $log_id ) );
 	}
 
 	/**
@@ -618,6 +1020,7 @@ class Nine_Lead_Relay_Form_Handler {
 	 * @param array  $request_data   Request data sent.
 	 * @param array  $response_data  Response data received.
 	 * @param string $error_message  Error message if failed.
+	 * @return int Log row ID, or 0 if it could not be saved.
 	 */
 	private function log_submission( $form_id, $entry_id, $contact_id, $status, $request_data, $response_data, $error_message ) {
 		global $wpdb;
@@ -636,6 +1039,8 @@ class Nine_Lead_Relay_Form_Handler {
 			),
 			array( '%d', '%d', '%s', '%s', '%s', '%s', '%s', '%s' )
 		);
+
+		return (int) $wpdb->insert_id;
 	}
 
 }
